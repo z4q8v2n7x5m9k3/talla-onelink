@@ -1,0 +1,184 @@
+// Intro: the Talla website's loader. It plays for 3.7 seconds, then fades; a tap or scroll skips it.
+document.documentElement.classList.add('js');
+const loader = document.querySelector('.loader');
+if (loader) {
+  const quick = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let gone = false;
+  const close = () => {
+    if (gone) return;
+    gone = true;
+    loader.classList.add('out');
+    document.documentElement.classList.remove('is-loading');
+    setTimeout(() => loader.remove(), 1000);
+  };
+  setTimeout(close, quick ? 400 : 3700);
+  ['pointerdown', 'keydown'].forEach((ev) => addEventListener(ev, close, { once: true, passive: true }));
+}
+
+// Lower sections fade up as they come into view.
+const io = new IntersectionObserver((entries) => {
+  entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+}, { rootMargin: '0px 0px -35px 0px' });
+document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+
+const calm = matchMedia('(prefers-reduced-motion: reduce)');
+
+// Banner carousel: changes by itself; also tap a side banner, swipe, or use the arrow keys.
+const hero = document.querySelector('.hero');
+const slides = [...hero.querySelectorAll('.slide')]; // in order: current, next, previous
+let current = 0;
+let lastChange = performance.now();
+
+function show(index) {
+  current = (index + slides.length) % slides.length;
+  lastChange = performance.now();
+  slides.forEach((slide, i) => {
+    const offset = (i - current + slides.length) % slides.length;
+    slide.dataset.pos = ['center', 'right', 'left'][offset];
+  });
+}
+
+// Next banner every 4 seconds, held while someone is pointing at it or tabbing through it.
+let held = false;
+hero.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') held = true; });
+hero.addEventListener('pointerleave', () => { held = false; lastChange = performance.now(); });
+setInterval(() => {
+  const busy = held || startX !== null || document.hidden || calm.matches || hero.querySelector(':focus-visible');
+  if (busy) lastChange = performance.now();
+  else if (performance.now() - lastChange >= 4000) show(current + 1);
+}, 250);
+
+let startX = null;
+let swiped = false;
+hero.addEventListener('pointerdown', (e) => { startX = e.clientX; swiped = false; });
+window.addEventListener('pointerup', (e) => {
+  if (startX === null) return;
+  const dx = e.clientX - startX;
+  startX = null;
+  if (Math.abs(dx) > 30) {
+    swiped = true;
+    show(current + (dx < 0 ? 1 : -1));
+  }
+});
+window.addEventListener('pointercancel', () => { startX = null; });
+hero.addEventListener('click', (e) => {
+  if (swiped) { swiped = false; return; }
+  if (e.detail === 0) { // Enter or Space on a focused banner
+    show(slides.indexOf(e.target.closest('.slide')));
+    return;
+  }
+  // Go by the side that was tapped, since banners may still be sliding.
+  const box = hero.getBoundingClientRect();
+  const x = (e.clientX - box.left) / box.width;
+  if (x > 400 / 440) show(current + 1);
+  else if (x < 40 / 440) show(current - 1);
+});
+hero.addEventListener('keydown', (e) => {
+  if (e.key === 'ArrowRight') show(current + 1);
+  if (e.key === 'ArrowLeft') show(current - 1);
+});
+
+// Promises wheel: medallions travel along an arc, one step at a time (as on the Talla website).
+const wheel = document.querySelector('[data-wheel]');
+if (wheel) {
+  const list = wheel.querySelector('ul');
+  [...list.children].forEach((li) => { const c = li.cloneNode(true); c.setAttribute('aria-hidden', 'true'); list.append(c); });
+  const items = [...list.children];
+  const STEP = 20;
+  const span = items.length * STEP;
+  let off = 0, target = 0, last = performance.now(), stepAt = last, paused = false;
+  const draw = () => {
+    const R = 400 * (wheel.clientWidth / 440);
+    items.forEach((li, i) => {
+      const a = ((i * STEP + off) % span + span) % span - span / 2;
+      const r = a * Math.PI / 180;
+      li.style.transform = `translate(${(R * Math.sin(r)).toFixed(1)}px, ${(R * (1 - Math.cos(r))).toFixed(1)}px) rotate(${(a * .35).toFixed(2)}deg)`;
+      li.style.opacity = Math.max(0, Math.min(1, (32 - Math.abs(a)) / 18)).toFixed(3);
+    });
+  };
+  const tick = (t) => {
+    const dt = t - last; last = t;
+    if (!paused && t - stepAt > 1900) { target -= STEP; stepAt = t; }
+    off += (target - off) * Math.min(1, dt / 200);
+    draw();
+    requestAnimationFrame(tick);
+  };
+  wheel.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') paused = true; });
+  wheel.addEventListener('pointerleave', () => { paused = false; });
+  draw();
+  if (!calm.matches) requestAnimationFrame(tick);
+}
+
+// Category cards: drift left forever, and follow the finger or mouse when dragged.
+const cards = document.querySelector('.cards');
+const track = cards.querySelector('.track');
+const originals = [...track.children];
+const LOOP = originals.length * 190; // card 180 + gap 10, in design pixels
+const DRIFT = 24; // design pixels per second
+
+originals.forEach((card) => {
+  const copy = card.cloneNode(true);
+  copy.setAttribute('aria-hidden', 'true');
+  copy.tabIndex = -1;
+  track.append(copy);
+});
+cards.classList.add('moving');
+
+let offset = 0;
+let speed = 0;
+let hovering = false;
+let drag = null;
+let dragged = false;
+let last = performance.now();
+const unit = () => cards.clientWidth / 440;
+
+function frame(now) {
+  const dt = Math.min((now - last) / 1000, 0.1);
+  last = now;
+  if (!drag) {
+    const rest = hovering || calm.matches || cards.querySelector(':focus-visible') ? 0 : DRIFT;
+    speed += (rest - speed) * Math.min(1, dt * 3); // eases a flick back into the drift
+    offset += speed * dt;
+  }
+  offset = ((offset % LOOP) + LOOP) % LOOP;
+  track.style.transform = `translate3d(${-offset * unit()}px, 0, 0)`;
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+
+cards.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') hovering = true; });
+cards.addEventListener('pointerleave', () => { hovering = false; });
+cards.addEventListener('pointerdown', (e) => {
+  dragged = false;
+  if (e.button === 0) drag = { id: e.pointerId, startX: e.clientX, x: e.clientX, time: e.timeStamp };
+});
+window.addEventListener('pointermove', (e) => {
+  if (!drag || e.pointerId !== drag.id) return;
+  if (Math.abs(e.clientX - drag.startX) > 5) dragged = true;
+  if (!dragged) return;
+  const moved = (drag.x - e.clientX) / unit();
+  const seconds = Math.max((e.timeStamp - drag.time) / 1000, 0.008);
+  offset += moved;
+  speed = Math.max(-1500, Math.min(1500, moved / seconds));
+  drag.x = e.clientX;
+  drag.time = e.timeStamp;
+});
+for (const type of ['pointerup', 'pointercancel']) {
+  window.addEventListener(type, (e) => {
+    if (!drag || e.pointerId !== drag.id) return;
+    if (!dragged || e.timeStamp - drag.time > 100) speed = 0;
+    drag = null;
+  });
+}
+cards.addEventListener('dragstart', (e) => e.preventDefault());
+cards.addEventListener('click', (e) => { if (dragged) e.preventDefault(); }, true);
+cards.addEventListener('focusin', (e) => {
+  const i = originals.indexOf(e.target);
+  if (i >= 0 && e.target.matches(':focus-visible')) offset = i * 190;
+  cards.scrollLeft = 0;
+});
+
+// Links without an address yet should not jump to the top of the page.
+document.addEventListener('click', (e) => {
+  if (e.target.closest('a[href="#"]')) e.preventDefault();
+});

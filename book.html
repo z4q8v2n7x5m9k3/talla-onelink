@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#570132">
+<title>Book a Visit | Talla Jewellers</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="page.css">
+</head>
+<body>
+<main class="page">
+  <header class="ph">
+    <img class="ph-bg" src="assets/pages/fine-076.webp" alt="" style="object-position:60% 30%">
+    <a class="back" href="index.html" aria-label="Back to Talla Jewellers"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <div class="ph-txt">
+      <p class="eyebrow">Private consultation</p>
+      <h1>Book a Visit</h1>
+      <p>Pick a showroom, a day and a time. We confirm on WhatsApp.</p>
+    </div>
+  </header>
+  <div class="wrap">
+    <form class="form panel hair rise" data-form onsubmit="return false">
+      <div class="step"><p class="step-h"><span>01</span>What is the visit for?</p><div class="choices"><button class="choice" type="button" data-g="purpose" aria-pressed="true">Bridal Jewellery</button><button class="choice" type="button" data-g="purpose" aria-pressed="false">Gold &amp; Diamond Shopping</button><button class="choice" type="button" data-g="purpose" aria-pressed="false">Custom Jewellery</button><button class="choice" type="button" data-g="purpose" aria-pressed="false">Gold Exchange</button></div></div>
+      <div class="step"><p class="step-h"><span>02</span>Which showroom?</p><div class="choices"><button class="choice" type="button" data-g="store" aria-pressed="true">Gandhi Nagar</button><button class="choice" type="button" data-g="store" aria-pressed="false">Lakhdata Bazar</button><button class="choice" type="button" data-g="store" aria-pressed="false">Janipur</button><button class="choice" type="button" data-g="store" aria-pressed="false">Udhampur</button><button class="choice" type="button" data-g="store" aria-pressed="false">Akhnoor</button><button class="choice" type="button" data-g="store" aria-pressed="false">Kathua</button></div></div>
+      <div class="step"><p class="step-h"><span>03</span>When would you like to come?</p>
+        <input class="field" type="date" data-date aria-label="Preferred date">
+        <div class="choices times"><button class="choice" type="button" data-g="time" aria-pressed="true">11:00 AM</button><button class="choice" type="button" data-g="time" aria-pressed="false">1:00 PM</button><button class="choice" type="button" data-g="time" aria-pressed="false">3:00 PM</button><button class="choice" type="button" data-g="time" aria-pressed="false">5:00 PM</button><button class="choice" type="button" data-g="time" aria-pressed="false">6:30 PM</button></div></div>
+      <div class="step"><p class="step-h"><span>04</span>Your details</p>
+        <input class="field" data-name autocomplete="name" placeholder="Your name" aria-label="Your name">
+        <input class="field" data-phone type="tel" inputmode="tel" autocomplete="tel" placeholder="Mobile number" aria-label="Mobile number"></div>
+      <a class="cta" data-send aria-disabled="true"><img src="assets/icon-whatsapp.svg" alt="">Confirm on WhatsApp</a>
+      <p class="note" data-hint>Add your name and mobile number to continue.</p>
+    </form>
+  </div>
+  <footer class="foot">
+    <p>&copy; 2026 Talla Jewellers</p>
+    <a href="https://www.onelink.cards/">Made with <img src="assets/onelink-logo.webp" alt="OneLink"> OneLink</a>
+  </footer>
+</main>
+<script>
+// Pick a purpose, showroom, day and time; the booking goes to Talla on WhatsApp.
+const form = document.querySelector('[data-form]');
+const date = form.querySelector('[data-date]');
+const nameEl = form.querySelector('[data-name]');
+const phoneEl = form.querySelector('[data-phone]');
+const send = form.querySelector('[data-send]');
+const hint = form.querySelector('[data-hint]');
+const today = new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+date.min = today;
+date.value = today;
+const pick = (g) => form.querySelector(`[data-g="${g}"][aria-pressed="true"]`).textContent;
+const nice = (v) => { const [y, m, d] = v.split('-').map(Number); return new Intl.DateTimeFormat('en-IN', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' }).format(new Date(y, m - 1, d)); };
+const update = () => {
+  const ok = nameEl.value.trim().length > 1 && phoneEl.value.replace(/\D/g, '').length >= 10 && !!date.value;
+  send.setAttribute('aria-disabled', String(!ok));
+  if (!ok) { send.removeAttribute('href'); hint.textContent = 'Add your name and mobile number to continue.'; return; }
+  const text = `Hi Talla Jewellers,\n\nI would like to book a showroom visit.\n\n• Purpose: ${pick('purpose')}\n• Showroom: Talla Jewellers, ${pick('store')}\n• Preferred date: ${nice(date.value)}\n• Preferred time: ${pick('time')}\n• Name: ${nameEl.value.trim()}\n• Phone: ${phoneEl.value.trim()}\n\nPlease confirm the appointment.`;
+  send.href = 'https://wa.me/918716900000?text=' + encodeURIComponent(text);
+  hint.textContent = `${nice(date.value)}, ${pick('time')} at ${pick('store')}`;
+};
+form.addEventListener('click', (e) => {
+  const b = e.target.closest('.choice');
+  if (!b) return;
+  form.querySelectorAll(`[data-g="${b.dataset.g}"]`).forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+  update();
+});
+form.addEventListener('input', update);
+// Open the form on the showroom named in the link, e.g. book.html#janipur
+const want = decodeURIComponent(location.hash.slice(1)).replace(/-/g, ' ').toLowerCase();
+form.querySelectorAll('[data-g="store"]').forEach((b) => { if (want && b.textContent.toLowerCase() === want) b.click(); });
+</script>
+</body>
+</html>
