@@ -185,26 +185,33 @@ document.addEventListener('click', (e) => {
   if (e.target.closest('a[href="#"]')) e.preventDefault();
 });
 
-// Store badges drift right (opposite to the cards); a touch pauses them for a few seconds.
+// Store badges glide slowly from side to side; a finger can drag them, and they rest a moment after.
 const storeRow = document.querySelector('.stores');
-if (storeRow && !calm.matches) {
-  const SET = 599; // width of one set of badges, in design pixels
-  let pos = SET * unit(), prev = performance.now(), pauseUntil = 0;
-  storeRow.scrollLeft = pos;
-  const hold = () => { pauseUntil = performance.now() + 3500; };
-  ['pointerdown', 'wheel', 'touchstart'].forEach((ev) => storeRow.addEventListener(ev, hold, { passive: true }));
-  storeRow.addEventListener('scroll', () => { if (Math.abs(storeRow.scrollLeft - pos) > 2) { pos = storeRow.scrollLeft; hold(); } }, { passive: true });
-  const glide = (now) => {
+const storeTrack = storeRow && storeRow.querySelector('.stores-track');
+if (storeTrack) {
+  const WIDTH = 615; // design width of the six badges, with a margin at each end
+  let x = 0, dir = 1, prev = performance.now(), restUntil = performance.now() + 4000, grab = null, moved = false;
+  const max = () => Math.max(0, WIDTH - 440);
+  const step = (now) => {
     const dt = Math.min((now - prev) / 1000, 0.1);
     prev = now;
-    const set = SET * unit();
-    if (now > pauseUntil && !document.hidden) {
-      pos -= 18 * unit() * dt;
-      if (pos <= 0) pos += set;
-      if (pos > set * 1.5) pos -= set;
-      storeRow.scrollLeft = pos;
+    if (!grab && now > restUntil && !calm.matches && !document.hidden) {
+      x += dir * 14 * dt;
+      if (x >= max() || x <= 0) { x = Math.min(max(), Math.max(0, x)); dir = -dir; restUntil = now + 2200; }
     }
-    requestAnimationFrame(glide);
+    storeTrack.style.transform = `translate3d(${-x * unit()}px, 0, 0)`;
+    requestAnimationFrame(step);
   };
-  requestAnimationFrame(glide);
+  requestAnimationFrame(step);
+  storeRow.addEventListener('pointerdown', (e) => { grab = { id: e.pointerId, x: e.clientX }; moved = false; });
+  window.addEventListener('pointermove', (e) => {
+    if (!grab || e.pointerId !== grab.id) return;
+    const dx = (grab.x - e.clientX) / unit();
+    if (Math.abs(dx) > 1) moved = true;
+    x = Math.min(max(), Math.max(0, x + dx));
+    grab.x = e.clientX;
+  });
+  ['pointerup', 'pointercancel'].forEach((t) => window.addEventListener(t, () => { if (grab) { grab = null; restUntil = performance.now() + 3000; } }));
+  storeRow.addEventListener('click', (e) => { if (moved) e.preventDefault(); }, true);
+  storeRow.addEventListener('dragstart', (e) => e.preventDefault());
 }

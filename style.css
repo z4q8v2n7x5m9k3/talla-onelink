@@ -205,14 +205,12 @@ button { padding: 0; border: 0; background: none; cursor: pointer; -webkit-tap-h
   top: calc(626 * var(--u));
   width: 100%;
   height: calc(128 * var(--u));
-  overflow-x: auto;
-  overflow-y: hidden;
-  scrollbar-width: none;
-  overscroll-behavior-x: contain;
+  overflow: hidden;
+  touch-action: pan-y;
 }
+.stores-track { position: absolute; inset: 0; will-change: transform; }
 .stores::-webkit-scrollbar { display: none; }
 /* keeps a little room after the last store when scrolled to the end */
-.stores::after { content: ""; position: absolute; left: calc(1198 * var(--u)); top: 0; width: 1px; height: 1px; }
 .stores a {
   position: absolute;
   left: calc(var(--x) * var(--u));
