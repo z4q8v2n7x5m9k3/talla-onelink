@@ -300,12 +300,12 @@ button { padding: 0; border: 0; background: none; cursor: pointer; -webkit-tap-h
 .footer::before { top: 0; }
 .footer::after { top: calc(72 * var(--u)); }
 
-.social a { position: absolute; top: calc(19 * var(--u)); }
+.social a { position: absolute; top: calc(16 * var(--u)); }
 .social a::after { content: ""; position: absolute; inset: calc(-12 * var(--u)); }
-.social a:nth-child(1) { left: calc(27 * var(--u)); }
-.social a:nth-child(2) { left: calc(75 * var(--u)); }
-.social a:nth-child(3) { left: calc(123 * var(--u)); }
-.social img { width: calc(34 * var(--u)); height: calc(34 * var(--u)); border-radius: 50%; box-shadow: 0 calc(4 * var(--u)) calc(10 * var(--u)) rgb(0 0 0 / .28); }
+.social a:nth-child(1) { left: calc(22 * var(--u)); }
+.social a:nth-child(2) { left: calc(72 * var(--u)); }
+.social a:nth-child(3) { left: calc(122 * var(--u)); }
+.social img { width: calc(40 * var(--u)); height: calc(40 * var(--u)); border-radius: 50%; box-shadow: 0 calc(4 * var(--u)) calc(10 * var(--u)) rgb(0 0 0 / .28); }
 
 .contact {
   position: absolute;
@@ -400,7 +400,7 @@ button { padding: 0; border: 0; background: none; cursor: pointer; -webkit-tap-h
 .welcome {
   position: relative;
   overflow: hidden;
-  padding: calc(26 * var(--u)) calc(24 * var(--u)) calc(28 * var(--u));
+  padding: calc(30 * var(--u)) calc(28 * var(--u)) calc(32 * var(--u));
   border-radius: calc(24 * var(--u));
   background: linear-gradient(160deg, #4a0229 0%, var(--plum-dark) 100%);
   box-shadow: 0 calc(16 * var(--u)) calc(32 * var(--u)) rgb(0 0 0 / .28);
@@ -427,10 +427,10 @@ button { padding: 0; border: 0; background: none; cursor: pointer; -webkit-tap-h
   display: block;
   width: calc(92 * var(--u));
   height: 1px;
-  margin: calc(14 * var(--u)) auto;
+  margin: calc(16 * var(--u)) auto calc(18 * var(--u));
   background: linear-gradient(90deg, rgb(76 3 44 / 0), var(--gold-bright), rgb(76 3 44 / 0));
 }
-.welcome-text { position: relative; text-align: center; font-size: calc(15 * var(--u)); line-height: 1.7; color: rgb(250 238 228 / .86); }
+.welcome-text { position: relative; text-align: center; font-size: calc(14 * var(--u)); line-height: 1.75; color: rgb(250 238 228 / .86); }
 
 .edit { margin-top: calc(40 * var(--u)); }
 .section-head { margin-bottom: calc(18 * var(--u)); text-align: center; }
@@ -881,7 +881,7 @@ button { padding: 0; border: 0; background: none; cursor: pointer; -webkit-tap-h
 .g-cap b { display: block; margin-bottom: calc(2 * var(--u)); font-size: calc(13 * var(--u)); font-weight: 500; letter-spacing: 0; text-transform: none; color: #fff4dc; }
 
 /* ---------- The Talla Promises wheel ---------- */
-.wheel { position: relative; height: calc(210 * var(--u)); margin: calc(4 * var(--u)) calc(-26 * var(--u)) 0; overflow: hidden; }
+.wheel { position: relative; height: calc(172 * var(--u)); margin: calc(4 * var(--u)) calc(-26 * var(--u)) 0; overflow: hidden; }
 .wheel ul { margin: 0; padding: 0; list-style: none; }
 .wheel li {
   position: absolute;
@@ -1015,3 +1015,21 @@ html.ready .footer { animation: rise .8s cubic-bezier(.2,.7,.2,1) 1.45s both; }
 .btn-visit::before { animation-delay: -6.75s; }
 @keyframes border-turn { to { --ba: 360deg; } }
 @media (prefers-reduced-motion: reduce) { .btn::before { animation: none; } }
+
+/* Instagram stands out on the main card: a thin gold ring turns slowly around it */
+.social .ig-hi::before {
+  content: "";
+  position: absolute;
+  inset: calc(-4 * var(--u));
+  border-radius: 50%;
+  padding: 1.5px;
+  background: conic-gradient(from var(--ba), rgb(228 194 58 / .15) 0deg, var(--gold-bright) 70deg, #fff2c4 110deg, rgb(228 194 58 / .15) 180deg, rgb(228 194 58 / .15) 360deg);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  animation: border-turn 4s linear infinite;
+  pointer-events: none;
+}
+.social .ig-hi img { animation: ig-breathe 3.2s ease-in-out infinite; }
+@keyframes ig-breathe { 50% { transform: scale(1.06); } }
+@media (prefers-reduced-motion: reduce) { .social .ig-hi::before, .social .ig-hi img { animation: none; } }
