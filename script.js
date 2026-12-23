@@ -1,5 +1,6 @@
 // Intro: the Talla website's loader. It plays for 3.7 seconds, then fades; a tap or scroll skips it.
 document.documentElement.classList.add('js');
+if (!document.querySelector('.loader')) document.documentElement.classList.add('ready');
 const loader = document.querySelector('.loader');
 if (loader) {
   const quick = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -9,6 +10,7 @@ if (loader) {
     gone = true;
     loader.classList.add('out');
     document.documentElement.classList.remove('is-loading');
+    document.documentElement.classList.add('ready');
     setTimeout(() => loader.remove(), 1000);
   };
   setTimeout(close, quick ? 400 : 3700);
@@ -34,18 +36,18 @@ function show(index) {
   lastChange = performance.now();
   slides.forEach((slide, i) => {
     const offset = (i - current + slides.length) % slides.length;
-    slide.dataset.pos = ['center', 'right', 'left'][offset];
+    slide.dataset.pos = offset === 0 ? 'center' : offset === 1 ? 'right' : offset === slides.length - 1 ? 'left' : 'hidden';
   });
 }
 
-// Next banner every 4 seconds, held while someone is pointing at it or tabbing through it.
+// Next banner every 5 seconds, held while someone is pointing at it or tabbing through it.
 let held = false;
 hero.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') held = true; });
 hero.addEventListener('pointerleave', () => { held = false; lastChange = performance.now(); });
 setInterval(() => {
   const busy = held || startX !== null || document.hidden || calm.matches || hero.querySelector(':focus-visible');
   if (busy) lastChange = performance.now();
-  else if (performance.now() - lastChange >= 4000) show(current + 1);
+  else if (performance.now() - lastChange >= 5000) show(current + 1);
 }, 250);
 
 let startX = null;
@@ -182,3 +184,27 @@ cards.addEventListener('focusin', (e) => {
 document.addEventListener('click', (e) => {
   if (e.target.closest('a[href="#"]')) e.preventDefault();
 });
+
+// Store badges drift right (opposite to the cards); a touch pauses them for a few seconds.
+const storeRow = document.querySelector('.stores');
+if (storeRow && !calm.matches) {
+  const SET = 599; // width of one set of badges, in design pixels
+  let pos = SET * unit(), prev = performance.now(), pauseUntil = 0;
+  storeRow.scrollLeft = pos;
+  const hold = () => { pauseUntil = performance.now() + 3500; };
+  ['pointerdown', 'wheel', 'touchstart'].forEach((ev) => storeRow.addEventListener(ev, hold, { passive: true }));
+  storeRow.addEventListener('scroll', () => { if (Math.abs(storeRow.scrollLeft - pos) > 2) { pos = storeRow.scrollLeft; hold(); } }, { passive: true });
+  const glide = (now) => {
+    const dt = Math.min((now - prev) / 1000, 0.1);
+    prev = now;
+    const set = SET * unit();
+    if (now > pauseUntil && !document.hidden) {
+      pos -= 18 * unit() * dt;
+      if (pos <= 0) pos += set;
+      if (pos > set * 1.5) pos -= set;
+      storeRow.scrollLeft = pos;
+    }
+    requestAnimationFrame(glide);
+  };
+  requestAnimationFrame(glide);
+}
