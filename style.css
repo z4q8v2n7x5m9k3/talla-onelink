@@ -410,18 +410,17 @@ button { padding: 0; border: 0; background: none; cursor: pointer; -webkit-tap-h
   overflow: hidden;
   padding: calc(30 * var(--u)) calc(28 * var(--u)) calc(32 * var(--u));
   border-radius: calc(24 * var(--u));
-  background: linear-gradient(155deg, #dcc48f 0%, #cbac6f 55%, #bd9a58 100%);
+  background: linear-gradient(160deg, #6c1448 0%, #55092f 55%, #45062a 100%);
   box-shadow: 0 calc(16 * var(--u)) calc(32 * var(--u)) rgb(0 0 0 / .28);
 }
 .welcome-mark {
   position: absolute;
-  top: 50%;
+  top: 30%; /* sits high on the card's right edge, half of it cut off */
   right: calc(-112 * var(--u));
   width: calc(224 * var(--u));
   height: calc(224 * var(--u));
   transform: translateY(-50%);
-  opacity: .34;
-  filter: brightness(0) invert(1); /* an ivory watermark on the gold */
+  opacity: .42;
   pointer-events: none;
 }
 .welcome-mark img { position: absolute; inset: 0; width: 100%; height: 100%; }
@@ -439,7 +438,7 @@ button { padding: 0; border: 0; background: none; cursor: pointer; -webkit-tap-h
   letter-spacing: .005em;
   white-space: nowrap;
   -webkit-text-stroke: .012em currentColor;
-  color: #5d0c3d;
+  color: #f2dfa4;
 }
 .welcome-rule {
   display: block;
@@ -448,7 +447,7 @@ button { padding: 0; border: 0; background: none; cursor: pointer; -webkit-tap-h
   margin: calc(16 * var(--u)) auto calc(18 * var(--u));
   background: linear-gradient(90deg, rgb(76 3 44 / 0), var(--gold-bright), rgb(76 3 44 / 0));
 }
-.welcome-text { position: relative; margin-top: calc(14 * var(--u)); text-align: left; font-size: calc(15 * var(--u)); line-height: 1.7; color: #3d1226; }
+.welcome-text { position: relative; margin-top: calc(14 * var(--u)); text-align: left; font-size: calc(15 * var(--u)); line-height: 1.7; color: rgb(250 238 228 / .84); }
 
 .edit { margin-top: calc(40 * var(--u)); }
 .section-head { margin-bottom: calc(18 * var(--u)); text-align: center; }
@@ -942,7 +941,7 @@ button { padding: 0; border: 0; background: none; cursor: pointer; -webkit-tap-h
 .sf-logo { width: calc(110 * var(--u)); margin: 0 auto; }
 .site-foot .sf-logo { position: relative; width: calc(228 * var(--u)); margin: 0 auto; }
 /* a large, faint monogram ring turns slowly behind the logo */
-.sf-ring { position: absolute; left: 50%; top: calc(-92 * var(--u)); width: calc(330 * var(--u)); height: calc(330 * var(--u)); margin-left: calc(-165 * var(--u)); opacity: .09; pointer-events: none; animation: wm-turn 120s linear infinite; }
+.sf-ring { position: absolute; left: 50%; top: calc(-8 * var(--u)); width: calc(190 * var(--u)); height: calc(190 * var(--u)); margin-left: calc(-95 * var(--u)); opacity: .06; pointer-events: none; animation: wm-turn 120s linear infinite; }
 .sf-crop { position: absolute; inset: 0; overflow: hidden; border-radius: inherit; pointer-events: none; }
 .site-foot > :not(.sf-crop) { position: relative; }
 @media (prefers-reduced-motion: reduce) { .sf-ring { animation: none; } }
@@ -950,9 +949,7 @@ button { padding: 0; border: 0; background: none; cursor: pointer; -webkit-tap-h
 /* two equal buttons, side by side */
 .sf-btns { display: grid; grid-template-columns: 1fr 1fr; gap: calc(10 * var(--u)); margin-top: calc(26 * var(--u)); }
 /* three quiet facts: a small gold label over a cream value */
-.sf-facts { position: relative; display: grid; grid-template-columns: 1.15fr 1fr 1fr; gap: calc(4 * var(--u)); margin: calc(26 * var(--u)) 0 0; padding: calc(17 * var(--u)) calc(6 * var(--u)) calc(16 * var(--u)); border-radius: calc(18 * var(--u)); background: linear-gradient(165deg, rgb(255 244 220 / .055), rgb(255 244 220 / .015)); }
-/* the same gold hairline as the cards */
-.sf-facts::before { content: ""; position: absolute; inset: 0; padding: 1px; border-radius: inherit; background: linear-gradient(160deg, rgb(228 194 58 / .7), rgb(228 194 58 / .1) 40%, rgb(228 194 58 / .1) 65%, rgb(228 194 58 / .45)); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); pointer-events: none; }
+.sf-facts { display: grid; grid-template-columns: 1.15fr 1fr 1fr; gap: calc(8 * var(--u)); margin: calc(30 * var(--u)) 0 0; padding: 0; }
 .sf-facts div { display: grid; gap: calc(6 * var(--u)); }
 .sf-facts dt { font-size: calc(9.5 * var(--u)); font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: rgb(228 194 58 / .75); }
 .sf-facts dd { margin: 0; font-family: "Robecha Daniera", Georgia, serif; font-size: calc(14.5 * var(--u)); line-height: 1.25; white-space: nowrap; -webkit-text-stroke: .012em currentColor; color: #f6e7c1; }
@@ -1078,7 +1075,7 @@ html.ready .footer { animation: rise .8s cubic-bezier(.2,.7,.2,1) 1.45s both; }
 
 /* ---------- Brand-book colour: an ivory card breaks up the merlot ---------- */
 /* the ivory Welcome card gets an all-gold hairline (the shared one fades into plum) */
-.welcome::before { background: linear-gradient(150deg, rgb(255 246 220 / .85) 0%, rgb(255 246 220 / .15) 38%, rgb(255 246 220 / .15) 70%, rgb(255 246 220 / .6) 100%); }
+.welcome::before { background: linear-gradient(150deg, rgb(228 194 58 / .85) 0%, rgb(228 194 58 / .12) 38%, rgb(228 194 58 / .12) 70%, rgb(228 194 58 / .55) 100%); }
 
 /* ---------- Coming back from an inner page: no intro, everything already in place ---------- */
 html.no-intro .loader { display: none; }
