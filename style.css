@@ -2,7 +2,8 @@
 /* --u is one Figma pixel. The 440px frame scales down to fit narrower phones
    and stays 440px wide, centred, on tablets and desktops. */
 :root {
-  --u: calc(min(100vw, 440px) / 440);
+  --u0: calc(min(100vw, 440px) / 440);
+  --u: var(--u0);
   --plum: #570132;
   --plum-dark: #360521;
   --gold: #c7b260;
@@ -389,9 +390,12 @@ button { padding: 0; border: 0; background: none; cursor: pointer; -webkit-tap-h
 
 /* ---------- Lower sections ---------- */
 .more {
-  width: calc(440 * var(--u));
+  /* the sections under the card are drawn 8% larger than the card's own scale, so they read comfortably on a phone */
+  --k: 1.08;
+  --u: calc(var(--u0) * var(--k));
+  width: calc(440 * var(--u0));
   margin: 0 auto;
-  padding: calc(18 * var(--u)) calc(26 * var(--u)) calc(48 * var(--u));
+  padding: calc(18 * var(--u)) calc(18 * var(--u)) calc(48 * var(--u));
   color: var(--gold);
   font: 400 calc(13 * var(--u)) / 1.6 Montserrat, sans-serif;
   -webkit-font-smoothing: antialiased;
@@ -876,7 +880,7 @@ button { padding: 0; border: 0; background: none; cursor: pointer; -webkit-tap-h
 .g-cap b { display: block; margin-bottom: calc(2 * var(--u)); font-size: calc(13 * var(--u)); font-weight: 500; letter-spacing: 0; text-transform: none; color: #fff4dc; }
 
 /* ---------- The Talla Promises wheel ---------- */
-.wheel { position: relative; height: calc(206 * var(--u)); margin: calc(4 * var(--u)) calc(-26 * var(--u)) 0; overflow: hidden; touch-action: pan-y; -webkit-user-select: none; user-select: none; }
+.wheel { position: relative; height: calc(206 * var(--u)); margin: calc(4 * var(--u)) calc(-18 * var(--u)) 0; overflow: hidden; touch-action: pan-y; -webkit-user-select: none; user-select: none; }
 .wheel ul { margin: 0; padding: 0; list-style: none; }
 .wheel li {
   position: absolute;
@@ -920,8 +924,10 @@ button { padding: 0; border: 0; background: none; cursor: pointer; -webkit-tap-h
 /* The page ends the way it opens: the footer's top edge is the main card's frame,
    the same stepped curve and the same gold line fading down its sides. */
 .site-foot {
+  --u: var(--u0);
   position: relative;
-  margin: calc(76 * var(--u)) calc(-15 * var(--u)) calc(-48 * var(--u));
+  /* 11px in from each edge like the card; the outer margins undo the larger section padding around it */
+  margin: calc(84 * var(--u0)) calc((11 - 18 * var(--k)) * var(--u0)) calc(-48 * var(--k) * var(--u0));
   padding: calc(64 * var(--u)) calc(26 * var(--u)) calc(20 * var(--u));
   background: linear-gradient(180deg, #4a0530 0%, #38031f 46%, #2a0119 100%) no-repeat 0 calc(58 * var(--u)) / 100% calc(100% - 58 * var(--u));
 }
@@ -935,10 +941,10 @@ button { padding: 0; border: 0; background: none; cursor: pointer; -webkit-tap-h
   left: calc(-1 * var(--u));
   right: calc(-1 * var(--u));
   top: calc(59 * var(--u));
-  height: calc(206 * var(--u));
+  bottom: 0;
   background:
-    linear-gradient(180deg, #d4b05a 0, rgb(156 122 60 / .7) calc(99 * var(--u)), rgb(87 1 50 / 0) 100%) left top / calc(2 * var(--u)) 100% no-repeat,
-    linear-gradient(180deg, #d4b05a 0, rgb(156 122 60 / .7) calc(99 * var(--u)), rgb(87 1 50 / 0) 100%) right top / calc(2 * var(--u)) 100% no-repeat;
+    linear-gradient(180deg, #d4b05a 0, rgb(156 122 60 / .7) calc(99 * var(--u)), rgb(156 122 60 / .42) 100%) left top / calc(2 * var(--u)) 100% no-repeat,
+    linear-gradient(180deg, #d4b05a 0, rgb(156 122 60 / .7) calc(99 * var(--u)), rgb(156 122 60 / .42) 100%) right top / calc(2 * var(--u)) 100% no-repeat;
   pointer-events: none;
 }
 .site-foot > :not(.sf-cap) { position: relative; }
@@ -972,17 +978,19 @@ button { padding: 0; border: 0; background: none; cursor: pointer; -webkit-tap-h
 .sf-links a { position: relative; font-size: calc(10 * var(--u)); font-weight: 500; letter-spacing: .2em; text-transform: uppercase; color: rgb(242 223 164 / .8); }
 .sf-links a + a::before { content: ""; position: absolute; left: calc(-12.5 * var(--u)); top: 50%; width: 3px; height: 3px; margin-top: -1.5px; border-radius: 50%; background: rgb(228 194 58 / .45); }
 .sf-copy { font-size: calc(11 * var(--u)); color: rgb(250 238 228 / .5); }
-.sf-base { display: flex; align-items: center; justify-content: space-between; padding: calc(14 * var(--u)) 0 calc(4 * var(--u)); border-top: 1px solid rgb(228 194 58 / .14); font-size: calc(10.5 * var(--u)); color: rgb(250 238 228 / .5); }
+.sf-base { display: flex; align-items: center; justify-content: space-between; padding: calc(10 * var(--u)) 0 calc(4 * var(--u)); font-size: calc(10.5 * var(--u)); color: rgb(250 238 228 / .5); }
 .site-foot .onelink { display: inline-flex; align-items: center; gap: calc(5 * var(--u)); margin: 0; padding: 0; border: 0; font-size: calc(10.5 * var(--u)); color: rgb(242 223 164 / .75); }
 .sf-scene {
   display: block;
   height: auto;
   aspect-ratio: 1920 / 494;
-  margin: calc(18 * var(--u)) calc(-26 * var(--u)) calc(14 * var(--u));
+  margin: calc(18 * var(--u)) calc(-14 * var(--u)) calc(14 * var(--u));
   background: url(assets/web/lake.webp) center bottom / 100% auto no-repeat;
   opacity: .75;
-  -webkit-mask: linear-gradient(180deg, transparent 0%, #000 35%, #000 80%, transparent 100%);
-  mask: linear-gradient(180deg, transparent 0%, #000 35%, #000 80%, transparent 100%);
+  -webkit-mask: linear-gradient(180deg, transparent 0%, #000 35%, #000 80%, transparent 100%), linear-gradient(90deg, transparent 0%, #000 16%, #000 84%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask: linear-gradient(180deg, transparent 0%, #000 35%, #000 80%, transparent 100%), linear-gradient(90deg, transparent 0%, #000 16%, #000 84%, transparent 100%);
+  mask-composite: intersect;
 }
 
 /* ---------- Motion (in the spirit of the Talla website) ---------- */
@@ -1013,7 +1021,7 @@ button { padding: 0; border: 0; background: none; cursor: pointer; -webkit-tap-h
 .band::before {
   content: "";
   position: absolute;
-  inset: 0 calc(-26 * var(--u));
+  inset: 0 calc(-18 * var(--u));
   z-index: -1;
   background: url("assets/web/mono-wm.svg") no-repeat calc(100% + 120 * var(--u)) 50% / calc(330 * var(--u));
   pointer-events: none;
@@ -1079,7 +1087,7 @@ html.ready .footer { animation: rise .8s cubic-bezier(.2,.7,.2,1) 1.45s both; }
 /* ---------- Coming back from an inner page: no intro, everything already in place ---------- */
 html.no-intro .loader { display: none; }
 html.no-intro .app > *, html.no-intro .btn { animation: none !important; }
-html.no-intro.js .reveal, html.no-intro.js .reveal img, html.no-intro.js .reveal::after { opacity: 1; transform: none !important; filter: none; transition: none; }
+html.settle .reveal, html.settle .reveal img, html.settle .reveal::after { transition: none !important; }
 
 /* ---------- Veil: covers the page for a moment while an inner page opens ---------- */
 .veil { position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; background: var(--plum); opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .34s ease, visibility 0s .34s; }

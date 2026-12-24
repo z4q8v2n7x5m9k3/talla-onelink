@@ -24,9 +24,26 @@ if (loader && document.documentElement.classList.contains('no-intro')) {
 
 // Lower sections fade up as they come into view.
 const io = new IntersectionObserver((entries) => {
-  entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  // anything already scrolled past counts as seen, so nothing above the screen stays hidden
+  entries.forEach((e) => { if (e.isIntersecting || e.boundingClientRect.top < 0) { e.target.classList.add('in'); io.unobserve(e.target); } });
 }, { rootMargin: '0px 0px -35px 0px' });
-document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+const watch = () => document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+if (document.documentElement.classList.contains('no-intro')) {
+  // Back from an inner page: what is on screen (or above it) is simply there, with no replay.
+  // Sections further down still fade up as the visitor scrolls to them.
+  const root = document.documentElement;
+  root.classList.add('settle');
+  const start = () => {
+    document.querySelectorAll('.reveal').forEach((el) => { if (el.getBoundingClientRect().top < innerHeight) el.classList.add('in'); });
+    watch();
+    requestAnimationFrame(() => requestAnimationFrame(() => root.classList.remove('settle')));
+  };
+  // wait for the page (and the scroll position the browser restores) before deciding what is on screen
+  if (document.readyState === 'complete') setTimeout(start, 60);
+  else addEventListener('load', () => setTimeout(start, 60));
+} else {
+  watch();
+}
 
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
 
@@ -98,7 +115,7 @@ if (wheel) {
   const where = (i, o) => ((i * STEP + o) % span + span) % span - span / 2;
   let off = 0, target = 0, last = performance.now(), stepAt = last, paused = false, front = -1;
   const draw = () => {
-    const R = 400 * (wheel.clientWidth / 440);
+    const R = 400 * (items[0].offsetWidth / 136); // the arc grows with the medallions (each is 136 design pixels wide)
     items.forEach((li, i) => {
       const a = where(i, off);
       const r = a * Math.PI / 180;
