@@ -9,10 +9,10 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300..800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="page.css">
+<link rel="preload" href="assets/fonts/robecha-daniera.woff" as="font" type="font/woff" crossorigin>
 <script>(function(){try{var d=document.documentElement,n=performance.getEntriesByType('navigation')[0],t=n?n.type:'',r=document.referrer,u=r?new URL(r):null,home=d.classList.contains('is-loading');if(t==='back_forward'||(home&&t!=='reload'&&u&&u.origin===location.origin&&u.pathname!==location.pathname)){d.classList.remove('is-loading');d.classList.add('no-intro')}}catch(e){}})()</script>
 </head>
 <body>
-<div class="veil" aria-hidden="true"><i><img src="assets/monogram-ring-gold.svg" alt=""><img src="assets/monogram-t-gold.svg" alt=""></i></div>
 <main class="page">
   <header class="ph">
     <img class="ph-bg" src="assets/pages/showroom-wide.webp" alt="" style="object-position:70% 50%">
@@ -25,7 +25,8 @@
   </header>
   <div class="wrap">
     <button class="cta rise" type="button" data-near><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="10" r="2.3" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>Find the nearest showroom</span></button>
-    <p class="note" data-msg hidden></p>
+    <p class="note" data-msg hidden aria-live="polite"></p>
+    <a class="ghost maps-alt" data-maps hidden href="https://www.google.com/maps/search/?api=1&amp;query=Talla%20Jewellers"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 21 3l-8 18-2-8z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Open Talla in Google Maps</a>
     <section class="list" aria-label="All showrooms" data-list>
     <article class="store panel hair rise" id="gandhi-nagar" data-lat="32.7045777" data-lng="74.8617097" style="--i:0">
       <div class="store-row">
@@ -34,7 +35,7 @@
           <p class="store-near" hidden></p>
           <h2>Gandhi Nagar</h2>
           <p class="store-addr">4 A/B, Gandhi Nagar, Jammu 180004</p>
-          <p class="store-rate"><b>4.9</b><i class="stars"></i>5,312 Google reviews</p>
+          <p class="store-rate"><b>4.9</b><i class="stars"></i>5,320 Google reviews</p>
         </div>
       </div>
       <div class="store-acts">
@@ -49,7 +50,7 @@
           <p class="store-near" hidden></p>
           <h2>Lakhdata Bazar</h2>
           <p class="store-addr">48, Lakhdata Bazar, Jammu 180001</p>
-          <p class="store-rate"><b>4.9</b><i class="stars"></i>2,916 Google reviews</p>
+          <p class="store-rate"><b>4.9</b><i class="stars"></i>2,937 Google reviews</p>
         </div>
       </div>
       <div class="store-acts">
@@ -64,7 +65,7 @@
           <p class="store-near" hidden></p>
           <h2>Janipur</h2>
           <p class="store-addr">Near Domino's Pizza, Patoli, Janipur, Jammu 180007</p>
-          <p class="store-rate"><b>5.0</b><i class="stars"></i>6,212 Google reviews</p>
+          <p class="store-rate"><b>5.0</b><i class="stars"></i>6,234 Google reviews</p>
         </div>
       </div>
       <div class="store-acts">
@@ -79,7 +80,7 @@
           <p class="store-near" hidden></p>
           <h2>Udhampur</h2>
           <p class="store-addr">Dhar Road, Indra Nagar, Udhampur 182101</p>
-          <p class="store-rate"><b>4.9</b><i class="stars"></i>2,549 Google reviews</p>
+          <p class="store-rate"><b>4.9</b><i class="stars"></i>2,577 Google reviews</p>
         </div>
       </div>
       <div class="store-acts">
@@ -94,6 +95,7 @@
           <p class="store-near" hidden></p>
           <h2>Akhnoor</h2>
           <p class="store-addr">Ward No. 8, Jourian Road, near Fawara Chowk, opp. Canara Bank, Akhnoor 181201</p>
+          <p class="store-rate"><b>5.0</b><i class="stars"></i>226 Google reviews</p>
         </div>
       </div>
       <div class="store-acts">
@@ -108,6 +110,7 @@
           <p class="store-near" hidden></p>
           <h2>Kathua</h2>
           <p class="store-addr">Ward No. 1, Shaheedi Chowk, Down Town Bridge, Kathua 184101</p>
+          <p class="store-rate"><b>5.0</b><i class="stars"></i>150 Google reviews</p>
         </div>
       </div>
       <div class="store-acts">
@@ -122,38 +125,58 @@
     <a href="https://www.onelink.cards/">Made with <img src="assets/onelink-logo.webp" alt="OneLink"> OneLink</a>
   </footer>
 </main>
+<script src="near.js"></script>
 <script>
-// Sort showrooms by distance once the visitor shares their location.
-const btn = document.querySelector('[data-near]');
-const label = btn.querySelector('span');
-const msg = document.querySelector('[data-msg]');
-const list = document.querySelector('[data-list]');
-const km = (a, b, c, d) => {
-  const r = (x) => x * Math.PI / 180;
-  const h = Math.sin(r(c - a) / 2) ** 2 + Math.cos(r(a)) * Math.cos(r(c)) * Math.sin(r(d - b) / 2) ** 2;
-  return 12742 * Math.atan2(Math.sqrt(h), Math.sqrt(1 - h));
-};
-const say = (t) => { msg.textContent = t; msg.hidden = !t; };
-btn.addEventListener('click', () => {
-  say('');
-  if (!navigator.geolocation) { say('Location is not available on this device.'); return; }
-  label.textContent = 'Finding your showroom…';
-  navigator.geolocation.getCurrentPosition(({ coords }) => {
-    const cards = [...list.children].map((el) => ({ el, d: km(coords.latitude, coords.longitude, +el.dataset.lat, +el.dataset.lng) }));
-    cards.sort((x, y) => x.d - y.d).forEach(({ el, d }, i) => {
-      const near = el.querySelector('.store-near');
-      near.hidden = false;
-      near.textContent = (i === 0 ? 'Nearest to you · ' : '') + d.toFixed(1) + ' km';
-      el.classList.toggle('is-near', i === 0);
-      list.append(el);
-    });
-    label.textContent = 'Find the nearest showroom';
-    list.firstElementChild.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  }, (e) => {
-    label.textContent = 'Find the nearest showroom';
-    say(e.code === e.PERMISSION_DENIED ? 'Allow location access to find your closest showroom.' : 'Could not find your location. All showrooms are listed below.');
-  }, { enableHighAccuracy: true, timeout: 12000, maximumAge: 300000 });
-});
+// Nearest showroom: ask the phone where it is, then put the closest showroom first.
+// If location is off or cannot be found, say so plainly and offer Google Maps instead.
+(() => {
+  const N = window.TallaNear;
+  const btn = document.querySelector('[data-near]');
+  const label = btn.querySelector('span');
+  const msg = document.querySelector('[data-msg]');
+  const maps = document.querySelector('[data-maps]');
+  const list = document.querySelector('[data-list]');
+  const IDLE = 'Find the nearest showroom';
+  const say = (t, offerMaps) => { msg.textContent = t; msg.hidden = !t; maps.hidden = !offerMaps; };
+  let busy = false;
+
+  const show = (p, scroll) => {
+    const first = N.sort(list, p);
+    say(first.querySelector('h2').textContent + ' is your nearest showroom.', false);
+    if (scroll) btn.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+
+  const locate = async (asked) => {
+    if (busy) return;
+    if (!N.supported()) { say('This browser cannot share your location. Open Google Maps to see the showroom closest to you.', true); return; }
+    busy = true;
+    btn.setAttribute('aria-busy', 'true');
+    label.textContent = 'Finding your showroom\u2026';
+    say('', false);
+    try {
+      show(await N.find(), asked);
+    } catch (e) {
+      if (e && e.code === 1) say(asked ? 'Location is switched off for this browser. Turn it on in your phone settings and tap again, or open Google Maps below.' : '', asked);
+      else say('We could not find your location just now. Tap again, or open Google Maps below.', true);
+    } finally {
+      busy = false;
+      btn.removeAttribute('aria-busy');
+      label.textContent = IDLE;
+    }
+  };
+
+  btn.addEventListener('click', () => locate(true));
+
+  // Arriving from the "Nearest Store" button: look straight away, without a second tap.
+  // Arriving any other way: only if we already know, or location was allowed earlier.
+  const wantsNear = new URLSearchParams(location.search).has('near');
+  N.whenShown(async () => {
+    const known = N.remembered();
+    if (known) { show(known, false); return; }
+    if (wantsNear) { locate(true); return; }
+    if (!location.hash && await N.allowed()) locate(false);
+  });
+})();
 </script>
 <script src="nav.js"></script>
 </body>

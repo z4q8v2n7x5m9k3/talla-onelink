@@ -1,4 +1,4 @@
-// Intro: the Talla website's loader. It plays for 3.7 seconds, then fades; a tap or scroll skips it.
+// Intro: the Talla website's loader. It plays for 1.7 seconds, then fades; a tap or scroll skips it.
 // Coming back from one of the inner pages there is no intro at all (see the script in <head>).
 document.documentElement.classList.add('js');
 const loader = document.querySelector('.loader');
@@ -16,9 +16,9 @@ if (loader && document.documentElement.classList.contains('no-intro')) {
     loader.classList.add('out');
     document.documentElement.classList.remove('is-loading');
     document.documentElement.classList.add('ready');
-    setTimeout(() => loader.remove(), 1000);
+    setTimeout(() => loader.remove(), 500);
   };
-  setTimeout(close, quick ? 400 : 3700);
+  setTimeout(close, quick ? 300 : 1700);
   ['pointerdown', 'keydown'].forEach((ev) => addEventListener(ev, close, { once: true, passive: true }));
 }
 
@@ -259,4 +259,40 @@ if (storeTrack) {
   ['pointerup', 'pointercancel'].forEach((t) => window.addEventListener(t, () => { if (grab) { grab = null; restUntil = performance.now() + 3000; } }));
   storeRow.addEventListener('click', (e) => { if (moved) e.preventDefault(); }, true);
   storeRow.addEventListener('dragstart', (e) => e.preventDefault());
+}
+
+// Share this card: the phone's own share sheet where it exists, otherwise copy the link.
+const shareBtn = document.querySelector('.share');
+const toastEl = document.querySelector('.toast');
+let toastTimer = 0;
+const toast = (text) => {
+  if (!toastEl) return;
+  toastEl.textContent = text;
+  toastEl.hidden = false;
+  requestAnimationFrame(() => toastEl.classList.add('on'));
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { toastEl.classList.remove('on'); setTimeout(() => { toastEl.hidden = true; }, 300); }, 2200);
+};
+if (shareBtn) {
+  shareBtn.addEventListener('click', async () => {
+    const url = location.origin + location.pathname.replace(/index\.html$/, '');
+    const data = { title: 'Talla Jewellers', text: 'Talla Jewellers. Fine jewellery and diamonds since 1960.', url };
+    if (navigator.share) {
+      try { await navigator.share(data); } catch (e) { /* the visitor closed the sheet */ }
+      return;
+    }
+    try {
+      await navigator.clipboard.writeText(url);
+      toast('Link copied');
+    } catch (e) {
+      // very old browsers: select-and-copy through a hidden field
+      const f = document.createElement('textarea');
+      f.value = url; f.setAttribute('readonly', ''); f.style.cssText = 'position:fixed;opacity:0';
+      document.body.append(f); f.select();
+      let ok = false;
+      try { ok = document.execCommand('copy'); } catch (err) { /* blocked */ }
+      f.remove();
+      toast(ok ? 'Link copied' : url);
+    }
+  });
 }

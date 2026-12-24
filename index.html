@@ -12,10 +12,13 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@200;400;500&family=Montserrat:wght@300..800&display=swap">
 <link rel="stylesheet" href="style.css">
+<link rel="preload" href="assets/fonts/robecha-daniera.woff" as="font" type="font/woff" crossorigin>
+<link rel="prefetch" href="stores.html?near">
+<link rel="prefetch" href="reviews.html">
+<script type="speculationrules">{"prerender":[{"urls":["stores.html?near","reviews.html"],"eagerness":"eager"}]}</script>
 <script>(function(){try{var d=document.documentElement,n=performance.getEntriesByType('navigation')[0],t=n?n.type:'',r=document.referrer,u=r?new URL(r):null,home=d.classList.contains('is-loading');if(t==='back_forward'||(home&&t!=='reload'&&u&&u.origin===location.origin&&u.pathname.replace(/index\.html$/,'')!==location.pathname.replace(/index\.html$/,''))){d.classList.remove('is-loading');d.classList.add('no-intro')}}catch(e){}})()</script>
 </head>
 <body>
-<div class="veil" aria-hidden="true"><i><img src="assets/monogram-ring-gold.svg" alt=""><img src="assets/monogram-t-gold.svg" alt=""></i></div>
 <div class="loader" role="status" aria-label="Loading Talla Jewellers">
   <div class="ld">
     <div class="ld-mono">
@@ -30,20 +33,22 @@
   <img class="panel" src="assets/panel-tall.svg" alt="">
 
   <h1 class="logo"><img src="assets/logo.webp" alt="Talla Jewellers"></h1>
+  <button class="share" type="button" aria-label="Share this card"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M8 7.5 12 3.5l4 4M6 11.5H5.5A1.5 1.5 0 0 0 4 13v6a1.5 1.5 0 0 0 1.5 1.5h13A1.5 1.5 0 0 0 20 19v-6a1.5 1.5 0 0 0-1.5-1.5H18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 
   <p class="trust"><span>Since 1960</span><span>Fine Jewellery &amp; Diamonds</span><span>100% BIS Hallmark</span></p>
 
   <section class="hero" aria-label="Offers" aria-roledescription="carousel">
-    <button class="slide" data-pos="center"><img src="assets/banner-legacy-full.webp" alt="Talla Jewellers, 40 years legacy" draggable="false"></button>
+    <button class="slide" data-pos="center"><img src="assets/banner-legacy-full.webp" alt="Talla Jewellers, 40 years legacy" draggable="false" fetchpriority="high"></button>
     <button class="slide" data-pos="right"><img src="assets/web/banner-40-sky.webp" alt="Talla Jewellers, 40 years: 4 promises, 40 winners, 1 legacy" draggable="false"></button>
     <button class="slide" data-pos="left"><img src="assets/web/banner-emerald.webp" alt="A model in a polki choker with emerald drops" draggable="false"></button>
   </section>
 
   <nav class="actions" aria-label="Shop and visit">
     <a class="btn btn-call" href="tel:+918716900000"><img src="assets/icon-phone.svg" alt="">Call Now</a>
-    <a class="btn btn-near" href="stores.html"><img src="assets/icon-pin.svg" alt="">Nearest Store</a>
+    <a class="btn btn-near" href="stores.html?near"><img src="assets/icon-pin.svg" alt="">Nearest Store</a>
     <a class="btn btn-shop" href="https://tallajewellers.com"><img src="assets/icon-shop.svg" alt="">Shop Online</a>
     <a class="btn btn-visit" href="reviews.html"><img src="assets/icon-star.svg" alt="">Review Us</a>
+    <a class="btn btn-ig" href="https://www.instagram.com/tallajewellers/"><img src="assets/instagram-glyph.svg" alt="">Follow us on Instagram</a>
   </nav>
 
   <i class="rule rule-top" aria-hidden="true"></i>
@@ -101,7 +106,7 @@
     </div>
     <div class="contact">
       <a class="contact-call" href="tel:+918716900000"><img class="contact-icon" src="assets/icon-call.svg" alt="">Call us Now<img class="chevron" src="assets/icon-chevron.svg" alt=""></a>
-      <a class="contact-reviews" href="reviews.html"><img class="contact-icon" src="assets/icon-google.svg" alt="Google">16,900+ Reviews<img class="chevron" src="assets/icon-chevron.svg" alt=""></a>
+      <a class="contact-reviews" href="reviews.html"><img class="contact-icon" src="assets/icon-google.svg" alt="Google">17,400+ Reviews<img class="chevron" src="assets/icon-chevron.svg" alt=""></a>
     </div>
   </footer>
 </main>
@@ -200,13 +205,15 @@
     <div class="panel-card reviews reveal">
       <div class="rev-top">
         <span class="rev-big">4.9</span>
-        <span class="rev-meta"><i class="stars" aria-hidden="true"></i>16,989 Google reviews across 4 showrooms</span>
+        <span class="rev-meta"><i class="stars" aria-hidden="true"></i>17,444 Google reviews across 6 showrooms</span>
         <img class="rev-g" src="assets/icon-google.svg" alt="Google">
       </div>
-      <a class="rev-row" href="https://www.google.com/maps/search/?api=1&amp;query=Talla%20Jewellers%20Gandhi%20Nagar&amp;query_place_id=ChIJyQ392bqEHjkRPv7z1rhWPjA"><span>Gandhi Nagar</span><span class="rev-score"><b>4.9</b><i class="stars s-sm" aria-hidden="true"></i><em>5,312</em></span></a>
-      <a class="rev-row" href="https://www.google.com/maps/search/?api=1&amp;query=Talla%20Jewellers%20Lakhdata%20Bazar&amp;query_place_id=ChIJW7y2M4GEHjkRPjazneunGPk"><span>Lakhdata Bazar</span><span class="rev-score"><b>4.9</b><i class="stars s-sm" aria-hidden="true"></i><em>2,916</em></span></a>
-      <a class="rev-row" href="https://www.google.com/maps/search/?api=1&amp;query=Talla%20Jewellers%20Janipur&amp;query_place_id=ChIJsYbQBTyFHjkRGsVTf8ImVzI"><span>Janipur</span><span class="rev-score"><b>5.0</b><i class="stars s-sm" aria-hidden="true"></i><em>6,212</em></span></a>
-      <a class="rev-row" href="https://www.google.com/maps/search/?api=1&amp;query=Talla%20Jewellers%20Udhampur&amp;query_place_id=ChIJXcNZXRjTHTkRxXeZWG5sh3U"><span>Udhampur</span><span class="rev-score"><b>4.9</b><i class="stars s-sm" aria-hidden="true"></i><em>2,549</em></span></a>
+      <a class="rev-row" href="https://www.google.com/maps/search/?api=1&amp;query=Talla%20Jewellers%20Gandhi%20Nagar&amp;query_place_id=ChIJyQ392bqEHjkRPv7z1rhWPjA"><span>Gandhi Nagar</span><span class="rev-score"><b>4.9</b><i class="stars s-sm" aria-hidden="true"></i><em>5,320</em></span></a>
+      <a class="rev-row" href="https://www.google.com/maps/search/?api=1&amp;query=Talla%20Jewellers%20Lakhdata%20Bazar&amp;query_place_id=ChIJW7y2M4GEHjkRPjazneunGPk"><span>Lakhdata Bazar</span><span class="rev-score"><b>4.9</b><i class="stars s-sm" aria-hidden="true"></i><em>2,937</em></span></a>
+      <a class="rev-row" href="https://www.google.com/maps/search/?api=1&amp;query=Talla%20Jewellers%20Janipur&amp;query_place_id=ChIJsYbQBTyFHjkRGsVTf8ImVzI"><span>Janipur</span><span class="rev-score"><b>5.0</b><i class="stars s-sm" aria-hidden="true"></i><em>6,234</em></span></a>
+      <a class="rev-row" href="https://www.google.com/maps/search/?api=1&amp;query=Talla%20Jewellers%20Udhampur&amp;query_place_id=ChIJXcNZXRjTHTkRxXeZWG5sh3U"><span>Udhampur</span><span class="rev-score"><b>4.9</b><i class="stars s-sm" aria-hidden="true"></i><em>2,577</em></span></a>
+      <a class="rev-row" href="https://www.google.com/maps/search/?api=1&amp;query=Talla%20Jewellers%20Akhnoor&amp;query_place_id=ChIJsfSIu0VjHjkR8_7_oXQ1moY"><span>Akhnoor</span><span class="rev-score"><b>5.0</b><i class="stars s-sm" aria-hidden="true"></i><em>226</em></span></a>
+      <a class="rev-row" href="https://www.google.com/maps/search/?api=1&amp;query=Talla%20Jewellers%20Kathua&amp;query_place_id=ChIJSc1JtcZxHDkR7L-pwzqZ6zM"><span>Kathua</span><span class="rev-score"><b>5.0</b><i class="stars s-sm" aria-hidden="true"></i><em>150</em></span></a>
     </div>
     <div class="btn-pair reveal">
       <a class="pill pill-gold" href="reviews.html"><span class="pi"><img src="assets/icon-google.svg" alt=""></span>Read Reviews</a>
@@ -286,6 +293,7 @@
     </div>
   </footer>
 </div>
+<p class="toast" role="status" aria-live="polite" hidden></p>
 <script src="script.js"></script>
 <script src="nav.js"></script>
 </body>

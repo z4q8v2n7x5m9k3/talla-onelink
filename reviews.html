@@ -9,10 +9,10 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300..800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="page.css">
+<link rel="preload" href="assets/fonts/robecha-daniera.woff" as="font" type="font/woff" crossorigin>
 <script>(function(){try{var d=document.documentElement,n=performance.getEntriesByType('navigation')[0],t=n?n.type:'',r=document.referrer,u=r?new URL(r):null,home=d.classList.contains('is-loading');if(t==='back_forward'||(home&&t!=='reload'&&u&&u.origin===location.origin&&u.pathname!==location.pathname)){d.classList.remove('is-loading');d.classList.add('no-intro')}}catch(e){}})()</script>
 </head>
 <body>
-<div class="veil" aria-hidden="true"><i><img src="assets/monogram-ring-gold.svg" alt=""><img src="assets/monogram-t-gold.svg" alt=""></i></div>
 <main class="page">
   <header class="ph">
     <img class="ph-bg" src="assets/pages/showroom-wide.webp" alt="" style="object-position:30% 50%">
@@ -27,78 +27,95 @@
     <section class="score panel hair rise">
       <div class="score-top">
         <p class="score-big">4.9</p>
-        <p class="score-meta"><i class="stars"></i>16,989 Google reviews across 4 showrooms</p>
+        <p class="score-meta"><i class="stars"></i>17,444 Google reviews across 6 showrooms</p>
         <span class="score-g"><img src="assets/icon-google.svg" alt="Google"></span>
       </div>
     </section>
     <p class="lead rise" style="--i:1">Which showroom did you visit?</p>
-    <article class="rv panel hair rise" id="gandhi-nagar" style="--i:1">
+    <div data-list>
+    <article class="rv panel hair rise" id="gandhi-nagar" data-lat="32.7045777" data-lng="74.8617097" style="--i:1">
       <div class="rv-row">
         <div class="rv-badge"><img src="assets/pages/badge-gandhi-nagar.webp" alt="" width="264" height="264"></div>
-        <div><h2>Gandhi Nagar</h2><p class="rv-num"><b>4.9</b><i class="stars"></i>5,312 reviews</p></div>
+        <div><p class="store-near" hidden></p><h2>Gandhi Nagar</h2><p class="rv-num"><b>4.9</b><i class="stars"></i>5,320 reviews</p></div>
       </div>
       <div class="rv-acts">
         <a class="cta" href="https://search.google.com/local/writereview?placeid=ChIJyQ392bqEHjkRPv7z1rhWPjA" aria-label="Write a review for Talla Jewellers Gandhi Nagar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Write a review</a>
         <a class="ghost" href="https://search.google.com/local/reviews?placeid=ChIJyQ392bqEHjkRPv7z1rhWPjA" aria-label="Read reviews of Talla Jewellers Gandhi Nagar"><img src="assets/icon-google.svg" alt="">Read reviews</a>
       </div>
     </article>
-    <article class="rv panel hair rise" id="lakhdata-bazar" style="--i:2">
+    <article class="rv panel hair rise" id="lakhdata-bazar" data-lat="32.732451" data-lng="74.8684954" style="--i:2">
       <div class="rv-row">
         <div class="rv-badge"><img src="assets/pages/badge-lakhdata-bazar.webp" alt="" width="264" height="264"></div>
-        <div><h2>Lakhdata Bazar</h2><p class="rv-num"><b>4.9</b><i class="stars"></i>2,916 reviews</p></div>
+        <div><p class="store-near" hidden></p><h2>Lakhdata Bazar</h2><p class="rv-num"><b>4.9</b><i class="stars"></i>2,937 reviews</p></div>
       </div>
       <div class="rv-acts">
         <a class="cta" href="https://search.google.com/local/writereview?placeid=ChIJW7y2M4GEHjkRPjazneunGPk" aria-label="Write a review for Talla Jewellers Lakhdata Bazar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Write a review</a>
         <a class="ghost" href="https://search.google.com/local/reviews?placeid=ChIJW7y2M4GEHjkRPjazneunGPk" aria-label="Read reviews of Talla Jewellers Lakhdata Bazar"><img src="assets/icon-google.svg" alt="">Read reviews</a>
       </div>
     </article>
-    <article class="rv panel hair rise" id="janipur" style="--i:3">
+    <article class="rv panel hair rise" id="janipur" data-lat="32.7634895" data-lng="74.8429961" style="--i:3">
       <div class="rv-row">
         <div class="rv-badge"><img src="assets/pages/badge-janipur.webp" alt="" width="264" height="264"></div>
-        <div><h2>Janipur</h2><p class="rv-num"><b>5.0</b><i class="stars"></i>6,212 reviews</p></div>
+        <div><p class="store-near" hidden></p><h2>Janipur</h2><p class="rv-num"><b>5.0</b><i class="stars"></i>6,234 reviews</p></div>
       </div>
       <div class="rv-acts">
         <a class="cta" href="https://search.google.com/local/writereview?placeid=ChIJsYbQBTyFHjkRGsVTf8ImVzI" aria-label="Write a review for Talla Jewellers Janipur"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Write a review</a>
         <a class="ghost" href="https://search.google.com/local/reviews?placeid=ChIJsYbQBTyFHjkRGsVTf8ImVzI" aria-label="Read reviews of Talla Jewellers Janipur"><img src="assets/icon-google.svg" alt="">Read reviews</a>
       </div>
     </article>
-    <article class="rv panel hair rise" id="udhampur" style="--i:4">
+    <article class="rv panel hair rise" id="udhampur" data-lat="32.9313328" data-lng="75.1433964" style="--i:4">
       <div class="rv-row">
         <div class="rv-badge"><img src="assets/pages/badge-udhampur.webp" alt="" width="264" height="264"></div>
-        <div><h2>Udhampur</h2><p class="rv-num"><b>4.9</b><i class="stars"></i>2,549 reviews</p></div>
+        <div><p class="store-near" hidden></p><h2>Udhampur</h2><p class="rv-num"><b>4.9</b><i class="stars"></i>2,577 reviews</p></div>
       </div>
       <div class="rv-acts">
         <a class="cta" href="https://search.google.com/local/writereview?placeid=ChIJXcNZXRjTHTkRxXeZWG5sh3U" aria-label="Write a review for Talla Jewellers Udhampur"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Write a review</a>
         <a class="ghost" href="https://search.google.com/local/reviews?placeid=ChIJXcNZXRjTHTkRxXeZWG5sh3U" aria-label="Read reviews of Talla Jewellers Udhampur"><img src="assets/icon-google.svg" alt="">Read reviews</a>
       </div>
     </article>
-    <article class="rv panel hair rise" id="akhnoor" style="--i:5">
+    <article class="rv panel hair rise" id="akhnoor" data-lat="32.8993117" data-lng="74.7340087" style="--i:5">
       <div class="rv-row">
         <div class="rv-badge"><img src="assets/pages/badge-akhnoor.webp" alt="" width="264" height="264"></div>
-        <div><h2>Akhnoor</h2><p class="rv-num">Share your visit on Google</p></div>
+        <div><p class="store-near" hidden></p><h2>Akhnoor</h2><p class="rv-num"><b>5.0</b><i class="stars"></i>226 reviews</p></div>
       </div>
       <div class="rv-acts">
         <a class="cta" href="https://search.google.com/local/writereview?placeid=ChIJsfSIu0VjHjkR8_7_oXQ1moY" aria-label="Write a review for Talla Jewellers Akhnoor"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Write a review</a>
         <a class="ghost" href="https://search.google.com/local/reviews?placeid=ChIJsfSIu0VjHjkR8_7_oXQ1moY" aria-label="Read reviews of Talla Jewellers Akhnoor"><img src="assets/icon-google.svg" alt="">Read reviews</a>
       </div>
     </article>
-    <article class="rv panel hair rise" id="kathua" style="--i:6">
+    <article class="rv panel hair rise" id="kathua" data-lat="32.3736697" data-lng="75.5229014" style="--i:6">
       <div class="rv-row">
         <div class="rv-badge"><img src="assets/pages/badge-kathua.webp" alt="" width="264" height="264"></div>
-        <div><h2>Kathua</h2><p class="rv-num">Share your visit on Google</p></div>
+        <div><p class="store-near" hidden></p><h2>Kathua</h2><p class="rv-num"><b>5.0</b><i class="stars"></i>150 reviews</p></div>
       </div>
       <div class="rv-acts">
         <a class="cta" href="https://search.google.com/local/writereview?placeid=ChIJSc1JtcZxHDkR7L-pwzqZ6zM" aria-label="Write a review for Talla Jewellers Kathua"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Write a review</a>
         <a class="ghost" href="https://search.google.com/local/reviews?placeid=ChIJSc1JtcZxHDkR7L-pwzqZ6zM" aria-label="Read reviews of Talla Jewellers Kathua"><img src="assets/icon-google.svg" alt="">Read reviews</a>
       </div>
     </article>
+    </div>
   </div>
   <footer class="foot">
     <p>&copy; 2026 Talla Jewellers</p>
     <a href="https://www.onelink.cards/">Made with <img src="assets/onelink-logo.webp" alt="OneLink"> OneLink</a>
   </footer>
 </main>
-
+<script src="near.js"></script>
+<script>
+// The showroom the visitor is standing in (or closest to) comes first, so the right review button is on top.
+// If location is not shared the list simply stays as it is: nothing is asked twice and no error is shown.
+(() => {
+  const N = window.TallaNear;
+  const list = document.querySelector('[data-list]');
+  if (!N || !list || location.hash) return;
+  N.whenShown(async () => {
+    const known = N.remembered();
+    if (known) { N.sort(list, known); return; }
+    if (!N.supported()) return;
+    try { N.sort(list, await N.find()); } catch (e) { /* not shared: keep the list as it is */ }
+  });
+})();
+</script>
 <script src="nav.js"></script>
 </body>
 </html>
