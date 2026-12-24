@@ -33,7 +33,7 @@ button { padding: 0; border: 0; background: none; cursor: pointer; -webkit-tap-h
   position: relative;
   isolation: isolate;
   width: calc(440 * var(--u));
-  height: calc(1000 * var(--u));
+  height: calc(1030 * var(--u));
   margin: 0 auto;
   background: var(--plum);
   color: var(--gold);
@@ -60,7 +60,7 @@ button { padding: 0; border: 0; background: none; cursor: pointer; -webkit-tap-h
   left: calc(11 * var(--u));
   top: calc(17 * var(--u));
   width: calc(418 * var(--u));
-  height: calc(652 * var(--u));
+  height: calc(676 * var(--u));
 }
 
 /* ---------- Header ---------- */
@@ -139,21 +139,21 @@ button { padding: 0; border: 0; background: none; cursor: pointer; -webkit-tap-h
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: calc(9 * var(--u));
-  width: calc(176 * var(--u));
-  height: calc(44 * var(--u));
-  font-size: calc(13.5 * var(--u));
+  gap: calc(10 * var(--u));
+  width: calc(184 * var(--u));
+  height: calc(50 * var(--u));
+  font-size: calc(15 * var(--u));
   font-weight: 600;
-  border-radius: calc(10 * var(--u));
+  border-radius: calc(12 * var(--u));
   background: linear-gradient(90deg, var(--plum-dark) 6%, var(--plum) 94.6%);
   box-shadow: calc(10 * var(--u)) calc(12 * var(--u)) calc(16 * var(--u)) rgb(0 0 0 / .25);
 }
-.btn img { width: calc(21 * var(--u)); height: calc(21 * var(--u)); }
-/* centred under the banner (40 to 400), two columns with an 8px gap */
-.btn-call, .btn-shop { left: calc(40 * var(--u)); }
+.btn img { width: calc(23 * var(--u)); height: calc(23 * var(--u)); }
+/* centred under the banner (32 to 408), two columns with an 8px gap */
+.btn-call, .btn-shop { left: calc(32 * var(--u)); }
 .btn-near, .btn-visit { left: calc(224 * var(--u)); }
-.btn-call, .btn-near { top: calc(479 * var(--u)); }
-.btn-shop, .btn-visit { top: calc(531 * var(--u)); }
+.btn-call, .btn-near { top: calc(482 * var(--u)); }
+.btn-shop, .btn-visit { top: calc(542 * var(--u)); }
 
 /* 1px gradient border drawn inside the rounded shape */
 .btn::before, .card::before {
@@ -195,8 +195,8 @@ button { padding: 0; border: 0; background: none; cursor: pointer; -webkit-tap-h
   left: 0;
   width: calc(440 * var(--u));
   text-align: center;
-  top: calc(596 * var(--u));
-  font-size: calc(15 * var(--u));
+  top: calc(616 * var(--u));
+  font-size: calc(16 * var(--u));
   font-weight: 500;
   letter-spacing: .02em;
   font-weight: 450;
@@ -206,9 +206,10 @@ button { padding: 0; border: 0; background: none; cursor: pointer; -webkit-tap-h
 .stores {
   position: absolute;
   left: 0;
-  top: calc(626 * var(--u));
+  --s: 1.06; /* badges and their names, a little larger than the Figma frame; four still fit across */
+  top: calc(650 * var(--u));
   width: 100%;
-  height: calc(128 * var(--u));
+  height: calc(136 * var(--u));
   overflow: hidden;
   touch-action: pan-y;
 }
@@ -217,16 +218,16 @@ button { padding: 0; border: 0; background: none; cursor: pointer; -webkit-tap-h
 /* keeps a little room after the last store when scrolled to the end */
 .stores a {
   position: absolute;
-  left: calc(var(--x) * var(--u));
+  left: calc(((var(--x) - 16.2) * var(--s) + 13) * var(--u));
   top: 0;
-  width: calc(var(--w) * var(--u));
-  height: calc(124 * var(--u));
+  width: calc(var(--w) * var(--s) * var(--u));
+  height: calc(124 * var(--s) * var(--u));
 }
 .stores img { width: 100%; }
 .stores .badge {
-  height: calc(99.7 * var(--u));
+  height: calc(99.7 * var(--s) * var(--u));
 }
-.stores .name { height: calc(23.7 * var(--u)); }
+.stores .name { height: calc(23.7 * var(--s) * var(--u)); }
 .stores a { transition: transform .2s ease; }
 .stores a:active { transform: scale(.96); }
 
@@ -242,14 +243,14 @@ button { padding: 0; border: 0; background: none; cursor: pointer; -webkit-tap-h
   pointer-events: none;
 }
 .rule { left: calc(40 * var(--u)); }
-.rule-top { top: calc(625 * var(--u)); }
-.rule-bottom { top: calc(766 * var(--u)); }
+.rule-top { top: calc(646 * var(--u)); }
+.rule-bottom { top: calc(796 * var(--u)); }
 
 /* ---------- Category cards ---------- */
 .cards {
   position: absolute;
   left: 0;
-  top: calc(787 * var(--u));
+  top: calc(818 * var(--u));
   width: 100%;
   overflow-x: auto; /* plain scrolling until the script takes over */
   scrollbar-width: none;
@@ -294,7 +295,7 @@ button { padding: 0; border: 0; background: none; cursor: pointer; -webkit-tap-h
 .footer {
   position: absolute;
   left: calc(37 * var(--u));
-  top: calc(910 * var(--u));
+  top: calc(941 * var(--u));
   width: calc(388 * var(--u));
   height: calc(73 * var(--u));
   font-size: calc(14.5 * var(--u));
@@ -409,7 +410,7 @@ button { padding: 0; border: 0; background: none; cursor: pointer; -webkit-tap-h
   overflow: hidden;
   padding: calc(30 * var(--u)) calc(28 * var(--u)) calc(32 * var(--u));
   border-radius: calc(24 * var(--u));
-  background: linear-gradient(160deg, #f7eee4 0%, #ecdad1 100%);
+  background: linear-gradient(155deg, #dcc48f 0%, #cbac6f 55%, #bd9a58 100%);
   box-shadow: 0 calc(16 * var(--u)) calc(32 * var(--u)) rgb(0 0 0 / .28);
 }
 .welcome-mark {
@@ -419,7 +420,8 @@ button { padding: 0; border: 0; background: none; cursor: pointer; -webkit-tap-h
   width: calc(224 * var(--u));
   height: calc(224 * var(--u));
   transform: translateY(-50%);
-  opacity: .55;
+  opacity: .34;
+  filter: brightness(0) invert(1); /* an ivory watermark on the gold */
   pointer-events: none;
 }
 .welcome-mark img { position: absolute; inset: 0; width: 100%; height: 100%; }
@@ -446,7 +448,7 @@ button { padding: 0; border: 0; background: none; cursor: pointer; -webkit-tap-h
   margin: calc(16 * var(--u)) auto calc(18 * var(--u));
   background: linear-gradient(90deg, rgb(76 3 44 / 0), var(--gold-bright), rgb(76 3 44 / 0));
 }
-.welcome-text { position: relative; margin-top: calc(14 * var(--u)); text-align: left; font-size: calc(15 * var(--u)); line-height: 1.7; color: rgb(35 31 32 / .82); }
+.welcome-text { position: relative; margin-top: calc(14 * var(--u)); text-align: left; font-size: calc(15 * var(--u)); line-height: 1.7; color: #3d1226; }
 
 .edit { margin-top: calc(40 * var(--u)); }
 .section-head { margin-bottom: calc(18 * var(--u)); text-align: center; }
@@ -938,21 +940,29 @@ button { padding: 0; border: 0; background: none; cursor: pointer; -webkit-tap-h
   pointer-events: none;
 }
 .sf-logo { width: calc(110 * var(--u)); margin: 0 auto; }
-.site-foot .sf-logo { width: calc(214 * var(--u)); margin: 0 auto; }
-.sf-line { margin-top: calc(14 * var(--u)); font-size: calc(9.5 * var(--u)); font-weight: 500; letter-spacing: .26em; text-transform: uppercase; color: rgb(242 223 164 / .6); }
+.site-foot .sf-logo { position: relative; width: calc(228 * var(--u)); margin: 0 auto; }
+/* a large, faint monogram ring turns slowly behind the logo */
+.sf-ring { position: absolute; left: 50%; top: calc(-92 * var(--u)); width: calc(330 * var(--u)); height: calc(330 * var(--u)); margin-left: calc(-165 * var(--u)); opacity: .09; pointer-events: none; animation: wm-turn 120s linear infinite; }
+.sf-crop { position: absolute; inset: 0; overflow: hidden; border-radius: inherit; pointer-events: none; }
+.site-foot > :not(.sf-crop) { position: relative; }
+@media (prefers-reduced-motion: reduce) { .sf-ring { animation: none; } }
+.sf-line { margin-top: calc(16 * var(--u)); font-size: calc(10 * var(--u)); font-weight: 500; letter-spacing: .26em; text-transform: uppercase; color: rgb(242 223 164 / .6); }
 /* two equal buttons, side by side */
 .sf-btns { display: grid; grid-template-columns: 1fr 1fr; gap: calc(10 * var(--u)); margin-top: calc(26 * var(--u)); }
 /* three quiet facts: a small gold label over a cream value */
-.sf-facts { display: grid; grid-template-columns: 1.15fr 1fr 1fr; gap: calc(8 * var(--u)); margin: calc(28 * var(--u)) 0 0; padding: 0; }
+.sf-facts { position: relative; display: grid; grid-template-columns: 1.15fr 1fr 1fr; gap: calc(4 * var(--u)); margin: calc(26 * var(--u)) 0 0; padding: calc(17 * var(--u)) calc(6 * var(--u)) calc(16 * var(--u)); border-radius: calc(18 * var(--u)); background: linear-gradient(165deg, rgb(255 244 220 / .055), rgb(255 244 220 / .015)); }
+/* the same gold hairline as the cards */
+.sf-facts::before { content: ""; position: absolute; inset: 0; padding: 1px; border-radius: inherit; background: linear-gradient(160deg, rgb(228 194 58 / .7), rgb(228 194 58 / .1) 40%, rgb(228 194 58 / .1) 65%, rgb(228 194 58 / .45)); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); pointer-events: none; }
 .sf-facts div { display: grid; gap: calc(6 * var(--u)); }
 .sf-facts dt { font-size: calc(9.5 * var(--u)); font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: rgb(228 194 58 / .75); }
-.sf-facts dd { margin: 0; font-family: "Robecha Daniera", Georgia, serif; font-size: calc(15 * var(--u)); line-height: 1.25; -webkit-text-stroke: .012em currentColor; color: #f6e7c1; }
+.sf-facts dd { margin: 0; font-family: "Robecha Daniera", Georgia, serif; font-size: calc(14.5 * var(--u)); line-height: 1.25; white-space: nowrap; -webkit-text-stroke: .012em currentColor; color: #f6e7c1; }
 /* round gold-line social icons */
-.sf-social { display: flex; justify-content: center; gap: calc(12 * var(--u)); margin-top: calc(22 * var(--u)); }
-.sf-social a { display: grid; place-items: center; width: calc(40 * var(--u)); height: calc(40 * var(--u)); border: 1px solid rgb(228 194 58 / .4); border-radius: 50%; color: #ecd9a6; transition: transform .2s ease, background .2s ease; }
-.sf-social a:active { transform: scale(.94); background: rgb(228 194 58 / .12); }
-.sf-social svg { width: calc(18 * var(--u)); height: calc(18 * var(--u)); fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
-.sf-btn { position: relative; display: flex; align-items: center; justify-content: center; gap: calc(9 * var(--u)); height: calc(44 * var(--u)); border-radius: calc(10 * var(--u)); font-size: calc(13.5 * var(--u)); font-weight: 600; box-shadow: calc(10 * var(--u)) calc(12 * var(--u)) calc(16 * var(--u)) rgb(0 0 0 / .25); transition: transform .2s ease; }
+.sf-social { display: flex; justify-content: center; align-items: center; gap: calc(16 * var(--u)); margin-top: calc(22 * var(--u)); }
+.sf-social a { display: grid; place-items: center; width: calc(40 * var(--u)); height: calc(40 * var(--u)); transition: transform .2s ease; }
+.sf-social a:active { transform: scale(.92); }
+.sf-social img { width: 100%; height: 100%; }
+.sf-social .sf-wa-logo img { width: 112%; height: 112%; max-width: none; }
+.sf-btn { position: relative; display: flex; align-items: center; justify-content: center; gap: calc(10 * var(--u)); height: calc(50 * var(--u)); border-radius: calc(12 * var(--u)); font-size: calc(15 * var(--u)); font-weight: 600; box-shadow: calc(10 * var(--u)) calc(12 * var(--u)) calc(16 * var(--u)) rgb(0 0 0 / .25); transition: transform .2s ease; }
 .sf-btn:active { transform: scale(.98); }
 .sf-ic { display: grid; place-items: center; }
 .sf-ic svg, .sf-ic img { width: calc(17 * var(--u)); height: calc(17 * var(--u)); }
@@ -1068,4 +1078,18 @@ html.ready .footer { animation: rise .8s cubic-bezier(.2,.7,.2,1) 1.45s both; }
 
 /* ---------- Brand-book colour: an ivory card breaks up the merlot ---------- */
 /* the ivory Welcome card gets an all-gold hairline (the shared one fades into plum) */
-.welcome::before { background: linear-gradient(150deg, #caa95e 0%, rgb(202 169 94 / .3) 38%, rgb(202 169 94 / .3) 70%, #caa95e 100%); }
+.welcome::before { background: linear-gradient(150deg, rgb(255 246 220 / .85) 0%, rgb(255 246 220 / .15) 38%, rgb(255 246 220 / .15) 70%, rgb(255 246 220 / .6) 100%); }
+
+/* ---------- Coming back from an inner page: no intro, everything already in place ---------- */
+html.no-intro .loader { display: none; }
+html.no-intro .app > *, html.no-intro .btn { animation: none !important; }
+html.no-intro.js .reveal, html.no-intro.js .reveal img, html.no-intro.js .reveal::after { opacity: 1; transform: none !important; filter: none; transition: none; }
+
+/* ---------- Veil: covers the page for a moment while an inner page opens ---------- */
+.veil { position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; background: var(--plum); opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .34s ease, visibility 0s .34s; }
+.veil i { position: relative; width: 68px; height: 68px; transform: scale(.86); transition: transform .5s cubic-bezier(.22, 1, .36, 1); }
+.veil img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.veil img:first-child { animation: wm-turn 5s linear infinite; }
+html.leaving .veil { opacity: 1; visibility: visible; pointer-events: auto; transition: opacity .34s ease; }
+html.leaving .veil i { transform: none; }
+@media (prefers-reduced-motion: reduce) { .veil img:first-child { animation: none; } }

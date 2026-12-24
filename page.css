@@ -44,7 +44,7 @@ h1, h2, p { margin: 0; }
 /* ---------- header ---------- */
 .ph { position: relative; height: 290px; overflow: hidden; border-radius: 0 0 34px 34px; background: var(--plum-dark); }
 .ph-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; animation: ph-zoom 1.8s var(--ease) both; }
-.ph::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgb(34 2 18 / .55) 0%, rgb(34 2 18 / .05) 34%, rgb(46 3 26 / .75) 70%, rgb(46 3 26 / .97) 100%); }
+.ph::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgb(34 2 18 / .62) 0%, rgb(34 2 18 / .2) 26%, rgb(42 3 24 / .58) 48%, rgb(46 3 26 / .9) 68%, #2e031a 100%), linear-gradient(90deg, rgb(46 3 26 / .5) 0%, rgb(46 3 26 / 0) 70%); }
 .ph::before { content: ""; position: absolute; z-index: 1; left: 24px; right: 24px; bottom: 0; height: 1px; background: linear-gradient(90deg, transparent, rgb(228 194 58 / .8), transparent); }
 .back {
   position: absolute;
@@ -102,22 +102,22 @@ h1, h2, p { margin: 0; }
 
 /* ---------- showrooms ---------- */
 .store { overflow: hidden; margin-top: 12px; scroll-margin-top: 16px; }
-.store-row { display: flex; gap: 14px; padding: 12px; }
-.store-pic { position: relative; flex: none; width: 128px; height: 100px; overflow: hidden; border-radius: 18px; background: #2a0418; }
-.store-pic img { width: 100%; height: 100%; object-fit: cover; }
-.store-pic.badge img { object-fit: contain; padding: 8px; }
-.store-txt { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: center; }
-.store-near { margin-bottom: 4px; font-size: 11px; font-weight: 600; letter-spacing: .06em; color: var(--gold-bright); }
-.store h2 { font-family: "Robecha Daniera", Georgia, serif; font-size: 19px; font-weight: 400; -webkit-text-stroke: .012em currentColor; color: var(--cream); }
-.store-addr { margin-top: 5px; font-size: 12px; line-height: 1.5; color: rgb(250 238 228 / .65); }
-.store-rate { margin-top: 6px; font-size: 11.5px; color: rgb(250 238 228 / .65); }
+.store-row { display: flex; align-items: center; gap: 14px; padding: 16px 16px 16px 12px; }
+.store-badge { flex: none; width: 92px; height: 92px; filter: drop-shadow(0 8px 14px rgb(0 0 0 / .32)); }
+.store-badge img, .rv-badge img { width: 100%; height: 100%; }
+.store-txt { flex: 1; min-width: 0; }
+.store-near { margin-bottom: 5px; font-size: 11px; font-weight: 600; letter-spacing: .06em; color: var(--gold-bright); }
+.store h2 { font-family: "Robecha Daniera", Georgia, serif; font-size: 22px; font-weight: 400; line-height: 1.15; -webkit-text-stroke: .012em currentColor; color: #f2dfa4; }
+.store-addr { margin-top: 6px; font-size: 12.5px; line-height: 1.5; color: rgb(250 238 228 / .72); }
+.store-rate { margin-top: 7px; font-size: 11.5px; color: rgb(250 238 228 / .65); }
 .store-rate b { margin-right: 4px; font-weight: 600; color: #f2dfa4; }
 .store-rate .stars { font-size: 11px; margin-right: 4px; }
 .store-acts { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid rgb(228 194 58 / .2); }
-.store-acts a { display: flex; align-items: center; justify-content: center; gap: 8px; height: 46px; font-size: 13px; font-weight: 600; color: #f2dfa4; }
+.store-acts a { display: flex; align-items: center; justify-content: center; gap: 8px; height: 50px; font-size: 13.5px; font-weight: 600; white-space: nowrap; color: #f2dfa4; transition: background .2s ease; }
+.store-acts a:active { background: rgb(228 194 58 / .1); }
 .store-acts a + a { border-left: 1px solid rgb(228 194 58 / .2); }
-.store-acts svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
-.store.is-near { box-shadow: 0 0 0 1px rgb(228 194 58 / .7), 0 14px 30px rgb(0 0 0 / .3); }
+.store-acts svg { flex: none; width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.store.is-near, .store:target { box-shadow: 0 0 0 1px rgb(228 194 58 / .7), 0 14px 30px rgb(0 0 0 / .3); }
 
 /* ---------- booking form ---------- */
 .form { padding: 20px 18px 22px; }
@@ -156,15 +156,17 @@ h1, h2, p { margin: 0; }
 .score-meta .stars { display: block; font-size: 17px; }
 .score-g { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: #fff; }
 .score-g img { width: 22px; }
-.rv { margin-top: 12px; padding: 12px; }
+.lead { margin: 22px 4px 2px; font-size: 10.5px; font-weight: 600; letter-spacing: .28em; text-transform: uppercase; color: var(--gold-bright); }
+.rv { margin-top: 12px; padding: 14px; scroll-margin-top: 16px; }
 .rv-row { display: flex; align-items: center; gap: 14px; }
-.rv-pic { flex: none; width: 92px; height: 72px; overflow: hidden; border-radius: 14px; }
-.rv-pic img { width: 100%; height: 100%; object-fit: cover; }
-.rv h2 { font-family: "Robecha Daniera", Georgia, serif; font-size: 18px; font-weight: 400; -webkit-text-stroke: .012em currentColor; }
-.rv-num { margin-top: 4px; font-size: 12px; color: rgb(250 238 228 / .65); }
-.rv-num b { margin-right: 5px; font-size: 15px; font-weight: 600; color: #f2dfa4; }
+.rv-badge { flex: none; width: 66px; height: 66px; filter: drop-shadow(0 6px 10px rgb(0 0 0 / .3)); }
+.rv h2 { font-family: "Robecha Daniera", Georgia, serif; font-size: 21px; font-weight: 400; line-height: 1.15; -webkit-text-stroke: .012em currentColor; color: #f2dfa4; }
+.rv-num { margin-top: 5px; font-size: 12px; color: rgb(250 238 228 / .65); }
+.rv-num b { margin-right: 5px; font-size: 14px; font-weight: 600; color: #f2dfa4; }
 .rv-num .stars { margin-right: 5px; font-size: 12px; }
-.rv-acts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
+.rv-acts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 14px; }
+.rv-acts .cta { height: 46px; font-size: 13px; box-shadow: none; }
+.rv-acts .cta svg { width: 16px; height: 16px; }
 
 /* ---------- new arrivals ---------- */
 .chips { display: flex; gap: 8px; margin: 0 -16px; padding: 0 16px 4px; overflow-x: auto; scrollbar-width: none; }
@@ -188,3 +190,17 @@ h1, h2, p { margin: 0; }
 @keyframes up { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
 @keyframes ph-zoom { from { transform: scale(1.12); } to { transform: none; } }
 @media (prefers-reduced-motion: reduce) { .rise, .ph-txt, .ph-bg { animation: none; } }
+
+/* ---------- arriving and leaving ---------- */
+/* the veil the last page raised lifts as this one opens */
+.veil { position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; background: var(--plum); opacity: 0; visibility: hidden; pointer-events: none; animation: veil-out .6s .12s ease both; }
+.veil i { position: relative; width: 68px; height: 68px; }
+.veil img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.veil img:first-child { animation: veil-turn 5s linear infinite; }
+@keyframes veil-out { from { opacity: 1; visibility: visible; } to { opacity: 0; visibility: hidden; } }
+@keyframes veil-turn { to { transform: rotate(360deg); } }
+html.leaving .veil { animation: none; opacity: 1; visibility: visible; pointer-events: auto; transition: opacity .34s ease; }
+/* coming back to this page: no veil, nothing replays */
+html.no-intro .veil { animation: none; }
+html.no-intro .rise, html.no-intro .ph-txt, html.no-intro .ph-bg { animation: none; }
+@media (prefers-reduced-motion: reduce) { .veil, .veil img:first-child { animation: none; } }

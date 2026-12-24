@@ -9,11 +9,13 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300..800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="page.css">
+<script>(function(){try{var d=document.documentElement,n=performance.getEntriesByType('navigation')[0],t=n?n.type:'',r=document.referrer,u=r?new URL(r):null,home=d.classList.contains('is-loading');if(t==='back_forward'||(home&&t!=='reload'&&u&&u.origin===location.origin&&u.pathname!==location.pathname)){d.classList.remove('is-loading');d.classList.add('no-intro')}}catch(e){}})()</script>
 </head>
 <body>
+<div class="veil" aria-hidden="true"><i><img src="assets/monogram-ring-gold.svg" alt=""><img src="assets/monogram-t-gold.svg" alt=""></i></div>
 <main class="page">
   <header class="ph">
-    <img class="ph-bg" src="assets/pages/store-janipur.webp" alt="" style="object-position:50% 50%">
+    <img class="ph-bg" src="assets/pages/showroom-wide.webp" alt="" style="object-position:30% 50%">
     <a class="back" href="index.html" aria-label="Back to Talla Jewellers"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
     <div class="ph-txt">
       <p class="eyebrow">Rated on Google</p>
@@ -29,44 +31,65 @@
         <span class="score-g"><img src="assets/icon-google.svg" alt="Google"></span>
       </div>
     </section>
-    <article class="rv panel hair rise" style="--i:1">
+    <p class="lead rise" style="--i:1">Which showroom did you visit?</p>
+    <article class="rv panel hair rise" id="gandhi-nagar" style="--i:1">
       <div class="rv-row">
-        <div class="rv-pic"><img src="assets/pages/store-gandhi-nagar.webp" alt="Talla Jewellers Gandhi Nagar" loading="lazy"></div>
-        <div><h2>Gandhi Nagar</h2><p class="rv-num"><b>4.9</b><i class="stars"></i>5,312</p></div>
+        <div class="rv-badge"><img src="assets/pages/badge-gandhi-nagar.webp" alt="" width="264" height="264"></div>
+        <div><h2>Gandhi Nagar</h2><p class="rv-num"><b>4.9</b><i class="stars"></i>5,312 reviews</p></div>
       </div>
       <div class="rv-acts">
-        <a class="ghost" href="https://search.google.com/local/reviews?placeid=ChIJyQ392bqEHjkRPv7z1rhWPjA"><img src="assets/icon-google.svg" alt="">Read reviews</a>
-        <a class="ghost" href="https://search.google.com/local/writereview?placeid=ChIJyQ392bqEHjkRPv7z1rhWPjA"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Write a review</a>
+        <a class="cta" href="https://search.google.com/local/writereview?placeid=ChIJyQ392bqEHjkRPv7z1rhWPjA" aria-label="Write a review for Talla Jewellers Gandhi Nagar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Write a review</a>
+        <a class="ghost" href="https://search.google.com/local/reviews?placeid=ChIJyQ392bqEHjkRPv7z1rhWPjA" aria-label="Read reviews of Talla Jewellers Gandhi Nagar"><img src="assets/icon-google.svg" alt="">Read reviews</a>
       </div>
     </article>
-    <article class="rv panel hair rise" style="--i:2">
+    <article class="rv panel hair rise" id="lakhdata-bazar" style="--i:2">
       <div class="rv-row">
-        <div class="rv-pic"><img src="assets/pages/store-lakhdata-bazar.webp" alt="Talla Jewellers Lakhdata Bazar" loading="lazy"></div>
-        <div><h2>Lakhdata Bazar</h2><p class="rv-num"><b>4.9</b><i class="stars"></i>2,916</p></div>
+        <div class="rv-badge"><img src="assets/pages/badge-lakhdata-bazar.webp" alt="" width="264" height="264"></div>
+        <div><h2>Lakhdata Bazar</h2><p class="rv-num"><b>4.9</b><i class="stars"></i>2,916 reviews</p></div>
       </div>
       <div class="rv-acts">
-        <a class="ghost" href="https://search.google.com/local/reviews?placeid=ChIJW7y2M4GEHjkRPjazneunGPk"><img src="assets/icon-google.svg" alt="">Read reviews</a>
-        <a class="ghost" href="https://search.google.com/local/writereview?placeid=ChIJW7y2M4GEHjkRPjazneunGPk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Write a review</a>
+        <a class="cta" href="https://search.google.com/local/writereview?placeid=ChIJW7y2M4GEHjkRPjazneunGPk" aria-label="Write a review for Talla Jewellers Lakhdata Bazar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Write a review</a>
+        <a class="ghost" href="https://search.google.com/local/reviews?placeid=ChIJW7y2M4GEHjkRPjazneunGPk" aria-label="Read reviews of Talla Jewellers Lakhdata Bazar"><img src="assets/icon-google.svg" alt="">Read reviews</a>
       </div>
     </article>
-    <article class="rv panel hair rise" style="--i:3">
+    <article class="rv panel hair rise" id="janipur" style="--i:3">
       <div class="rv-row">
-        <div class="rv-pic"><img src="assets/pages/store-janipur.webp" alt="Talla Jewellers Janipur" loading="lazy"></div>
-        <div><h2>Janipur</h2><p class="rv-num"><b>5.0</b><i class="stars"></i>6,212</p></div>
+        <div class="rv-badge"><img src="assets/pages/badge-janipur.webp" alt="" width="264" height="264"></div>
+        <div><h2>Janipur</h2><p class="rv-num"><b>5.0</b><i class="stars"></i>6,212 reviews</p></div>
       </div>
       <div class="rv-acts">
-        <a class="ghost" href="https://search.google.com/local/reviews?placeid=ChIJsYbQBTyFHjkRGsVTf8ImVzI"><img src="assets/icon-google.svg" alt="">Read reviews</a>
-        <a class="ghost" href="https://search.google.com/local/writereview?placeid=ChIJsYbQBTyFHjkRGsVTf8ImVzI"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Write a review</a>
+        <a class="cta" href="https://search.google.com/local/writereview?placeid=ChIJsYbQBTyFHjkRGsVTf8ImVzI" aria-label="Write a review for Talla Jewellers Janipur"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Write a review</a>
+        <a class="ghost" href="https://search.google.com/local/reviews?placeid=ChIJsYbQBTyFHjkRGsVTf8ImVzI" aria-label="Read reviews of Talla Jewellers Janipur"><img src="assets/icon-google.svg" alt="">Read reviews</a>
       </div>
     </article>
-    <article class="rv panel hair rise" style="--i:4">
+    <article class="rv panel hair rise" id="udhampur" style="--i:4">
       <div class="rv-row">
-        <div class="rv-pic"><img src="assets/pages/store-udhampur.webp" alt="Talla Jewellers Udhampur" loading="lazy"></div>
-        <div><h2>Udhampur</h2><p class="rv-num"><b>4.9</b><i class="stars"></i>2,549</p></div>
+        <div class="rv-badge"><img src="assets/pages/badge-udhampur.webp" alt="" width="264" height="264"></div>
+        <div><h2>Udhampur</h2><p class="rv-num"><b>4.9</b><i class="stars"></i>2,549 reviews</p></div>
       </div>
       <div class="rv-acts">
-        <a class="ghost" href="https://search.google.com/local/reviews?placeid=ChIJXcNZXRjTHTkRxXeZWG5sh3U"><img src="assets/icon-google.svg" alt="">Read reviews</a>
-        <a class="ghost" href="https://search.google.com/local/writereview?placeid=ChIJXcNZXRjTHTkRxXeZWG5sh3U"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Write a review</a>
+        <a class="cta" href="https://search.google.com/local/writereview?placeid=ChIJXcNZXRjTHTkRxXeZWG5sh3U" aria-label="Write a review for Talla Jewellers Udhampur"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Write a review</a>
+        <a class="ghost" href="https://search.google.com/local/reviews?placeid=ChIJXcNZXRjTHTkRxXeZWG5sh3U" aria-label="Read reviews of Talla Jewellers Udhampur"><img src="assets/icon-google.svg" alt="">Read reviews</a>
+      </div>
+    </article>
+    <article class="rv panel hair rise" id="akhnoor" style="--i:5">
+      <div class="rv-row">
+        <div class="rv-badge"><img src="assets/pages/badge-akhnoor.webp" alt="" width="264" height="264"></div>
+        <div><h2>Akhnoor</h2><p class="rv-num">Share your visit on Google</p></div>
+      </div>
+      <div class="rv-acts">
+        <a class="cta" href="https://search.google.com/local/writereview?placeid=ChIJsfSIu0VjHjkR8_7_oXQ1moY" aria-label="Write a review for Talla Jewellers Akhnoor"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Write a review</a>
+        <a class="ghost" href="https://search.google.com/local/reviews?placeid=ChIJsfSIu0VjHjkR8_7_oXQ1moY" aria-label="Read reviews of Talla Jewellers Akhnoor"><img src="assets/icon-google.svg" alt="">Read reviews</a>
+      </div>
+    </article>
+    <article class="rv panel hair rise" id="kathua" style="--i:6">
+      <div class="rv-row">
+        <div class="rv-badge"><img src="assets/pages/badge-kathua.webp" alt="" width="264" height="264"></div>
+        <div><h2>Kathua</h2><p class="rv-num">Share your visit on Google</p></div>
+      </div>
+      <div class="rv-acts">
+        <a class="cta" href="https://search.google.com/local/writereview?placeid=ChIJSc1JtcZxHDkR7L-pwzqZ6zM" aria-label="Write a review for Talla Jewellers Kathua"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Write a review</a>
+        <a class="ghost" href="https://search.google.com/local/reviews?placeid=ChIJSc1JtcZxHDkR7L-pwzqZ6zM" aria-label="Read reviews of Talla Jewellers Kathua"><img src="assets/icon-google.svg" alt="">Read reviews</a>
       </div>
     </article>
   </div>
@@ -76,5 +99,6 @@
   </footer>
 </main>
 
+<script src="nav.js"></script>
 </body>
 </html>

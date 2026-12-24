@@ -1,8 +1,13 @@
 // Intro: the Talla website's loader. It plays for 3.7 seconds, then fades; a tap or scroll skips it.
+// Coming back from one of the inner pages there is no intro at all (see the script in <head>).
 document.documentElement.classList.add('js');
-if (!document.querySelector('.loader')) document.documentElement.classList.add('ready');
 const loader = document.querySelector('.loader');
-if (loader) {
+if (loader && document.documentElement.classList.contains('no-intro')) {
+  loader.remove();
+  document.documentElement.classList.add('ready');
+} else if (!loader) {
+  document.documentElement.classList.add('ready');
+} else {
   const quick = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let gone = false;
   const close = () => {
@@ -212,7 +217,7 @@ document.addEventListener('click', (e) => {
 const storeRow = document.querySelector('.stores');
 const storeTrack = storeRow && storeRow.querySelector('.stores-track');
 if (storeTrack) {
-  const WIDTH = 615; // design width of the six badges, with a margin at each end
+  const WIDTH = 645; // design width of the six badges at their 1.06 scale, with a margin at each end
   let x = 0, dir = 1, prev = performance.now(), restUntil = performance.now() + 4000, grab = null, moved = false;
   const max = () => Math.max(0, WIDTH - 440);
   const step = (now) => {
