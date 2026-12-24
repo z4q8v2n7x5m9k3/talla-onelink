@@ -84,30 +84,53 @@ hero.addEventListener('keydown', (e) => {
 const wheel = document.querySelector('[data-wheel]');
 if (wheel) {
   const list = wheel.querySelector('ul');
+  // each icon can draw itself: every stroke is measured as one unit long
+  list.querySelectorAll('.pr-ic svg *').forEach((s) => s.setAttribute('pathLength', '1'));
   [...list.children].forEach((li) => { const c = li.cloneNode(true); c.setAttribute('aria-hidden', 'true'); list.append(c); });
   const items = [...list.children];
   const STEP = 20;
   const span = items.length * STEP;
-  let off = 0, target = 0, last = performance.now(), stepAt = last, paused = false;
+  const where = (i, o) => ((i * STEP + o) % span + span) % span - span / 2;
+  let off = 0, target = 0, last = performance.now(), stepAt = last, paused = false, front = -1;
   const draw = () => {
     const R = 400 * (wheel.clientWidth / 440);
     items.forEach((li, i) => {
-      const a = ((i * STEP + off) % span + span) % span - span / 2;
+      const a = where(i, off);
       const r = a * Math.PI / 180;
-      li.style.transform = `translate(${(R * Math.sin(r)).toFixed(1)}px, ${(R * (1 - Math.cos(r))).toFixed(1)}px) rotate(${(a * .35).toFixed(2)}deg)`;
-      li.style.opacity = Math.max(0, Math.min(1, (32 - Math.abs(a)) / 18)).toFixed(3);
+      const k = Math.max(0, 1 - Math.abs(a) / STEP); // 1 in the middle, 0 at the neighbours
+      li.style.transform = `translate(${(R * Math.sin(r)).toFixed(1)}px, ${(R * (1 - Math.cos(r))).toFixed(1)}px) rotate(${(a * .35).toFixed(2)}deg) scale(${(.84 + .3 * k).toFixed(3)})`;
+      li.style.opacity = (Math.max(0, Math.min(1, (32 - Math.abs(a)) / 18)) * (.6 + .4 * k)).toFixed(3);
+      li.style.setProperty('--k', k.toFixed(3));
     });
   };
+  // the promise in the middle is "on": its icon draws, its label turns gold
+  const mark = () => {
+    const now = items.findIndex((li, i) => Math.abs(where(i, target)) < 1);
+    if (now === front) return;
+    front = now;
+    items.forEach((li, i) => li.classList.toggle('on', i === now));
+  };
+  const step = (dir, t) => { target += dir * STEP; stepAt = t; mark(); };
   const tick = (t) => {
     const dt = t - last; last = t;
-    if (!paused && t - stepAt > 1900) { target -= STEP; stepAt = t; }
-    off += (target - off) * Math.min(1, dt / 200);
+    if (!paused && t - stepAt > 2400) step(-1, t);
+    off += (target - off) * Math.min(1, dt / 260);
     draw();
     requestAnimationFrame(tick);
   };
   wheel.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') paused = true; });
   wheel.addEventListener('pointerleave', () => { paused = false; });
+  // a sideways swipe turns the wheel by one promise
+  let downX = null;
+  wheel.addEventListener('pointerdown', (e) => { downX = e.clientX; });
+  wheel.addEventListener('pointerup', (e) => {
+    if (downX === null) return;
+    const dx = e.clientX - downX; downX = null;
+    if (Math.abs(dx) > 24) step(dx > 0 ? 1 : -1, performance.now());
+  });
+  wheel.addEventListener('pointercancel', () => { downX = null; });
   draw();
+  mark();
   if (!calm.matches) requestAnimationFrame(tick);
 }
 
