@@ -81,6 +81,7 @@ button { padding: 0; border: 0; background: none; cursor: pointer; -webkit-tap-h
   width: calc(400 * var(--u));
   height: calc(31 * var(--u));
   font: 500 calc(13 * var(--u)) / 1 Inter, sans-serif;
+  color: #dccb8e; /* a shade lighter than the card's gold */
   white-space: nowrap;
 }
 /* thin gold bars between the three claims */
@@ -420,7 +421,7 @@ button { padding: 0; border: 0; background: none; cursor: pointer; -webkit-tap-h
   width: calc(224 * var(--u));
   height: calc(224 * var(--u));
   transform: translateY(-50%);
-  opacity: .42;
+  opacity: .16;
   pointer-events: none;
 }
 .welcome-mark img { position: absolute; inset: 0; width: 100%; height: 100%; }
@@ -916,35 +917,33 @@ button { padding: 0; border: 0; background: none; cursor: pointer; -webkit-tap-h
 .gt-mark { position: absolute !important; top: calc(-36 * var(--u)); right: calc(-36 * var(--u)); width: calc(160 * var(--u)); opacity: .12; pointer-events: none; }
 
 /* ---------- Footer ---------- */
+/* The page ends the way it opens: the footer's top edge is the main card's frame,
+   the same stepped curve and the same gold line fading down its sides. */
 .site-foot {
   position: relative;
-  margin: calc(72 * var(--u)) calc(-26 * var(--u)) calc(-48 * var(--u));
-  padding: calc(46 * var(--u)) calc(26 * var(--u)) calc(20 * var(--u));
-  border-radius: calc(34 * var(--u)) calc(34 * var(--u)) 0 0;
-  background: linear-gradient(180deg, #4a0530 0%, #38031f 46%, #2a0119 100%);
-  box-shadow: 0 calc(-18 * var(--u)) calc(44 * var(--u)) rgb(0 0 0 / .3);
+  margin: calc(76 * var(--u)) calc(-15 * var(--u)) calc(-48 * var(--u));
+  padding: calc(64 * var(--u)) calc(26 * var(--u)) calc(20 * var(--u));
+  background: linear-gradient(180deg, #4a0530 0%, #38031f 46%, #2a0119 100%) no-repeat 0 calc(58 * var(--u)) / 100% calc(100% - 58 * var(--u));
 }
-/* gold hairline on the panel's top edge, fading down the sides (same border as the cards) */
+/* the curved cap, cut from the card's own frame artwork */
+.sf-cap { position: absolute; left: calc(-1 * var(--u)); top: calc(-1 * var(--u)); width: calc(420 * var(--u)); height: calc(61 * var(--u)); max-width: none; filter: drop-shadow(0 calc(-10 * var(--u)) calc(18 * var(--u)) rgb(0 0 0 / .22)); pointer-events: none; }
+/* the frame's gold line carries on down both sides and fades away */
 .site-foot::before {
   content: "";
   display: block;
   position: absolute;
-  inset: 0;
-  padding: 1px 1px 0;
-  border-radius: inherit;
-  background: linear-gradient(180deg, rgb(228 194 58 / .7) 0, rgb(228 194 58 / .18) calc(40 * var(--u)), rgb(228 194 58 / 0) calc(120 * var(--u)));
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  left: calc(-1 * var(--u));
+  right: calc(-1 * var(--u));
+  top: calc(59 * var(--u));
+  height: calc(206 * var(--u));
+  background:
+    linear-gradient(180deg, #d4b05a 0, rgb(156 122 60 / .7) calc(99 * var(--u)), rgb(87 1 50 / 0) 100%) left top / calc(2 * var(--u)) 100% no-repeat,
+    linear-gradient(180deg, #d4b05a 0, rgb(156 122 60 / .7) calc(99 * var(--u)), rgb(87 1 50 / 0) 100%) right top / calc(2 * var(--u)) 100% no-repeat;
   pointer-events: none;
 }
+.site-foot > :not(.sf-cap) { position: relative; }
 .sf-logo { width: calc(110 * var(--u)); margin: 0 auto; }
-.site-foot .sf-logo { position: relative; width: calc(228 * var(--u)); margin: 0 auto; }
-/* a large, faint monogram ring turns slowly behind the logo */
-.sf-ring { position: absolute; left: 50%; top: calc(-8 * var(--u)); width: calc(190 * var(--u)); height: calc(190 * var(--u)); margin-left: calc(-95 * var(--u)); opacity: .06; pointer-events: none; animation: wm-turn 120s linear infinite; }
-.sf-crop { position: absolute; inset: 0; overflow: hidden; border-radius: inherit; pointer-events: none; }
-.site-foot > :not(.sf-crop) { position: relative; }
-@media (prefers-reduced-motion: reduce) { .sf-ring { animation: none; } }
+.site-foot .sf-logo { position: relative; width: calc(214 * var(--u)); margin: 0 auto; }
 .sf-line { margin-top: calc(16 * var(--u)); font-size: calc(10 * var(--u)); font-weight: 500; letter-spacing: .26em; text-transform: uppercase; color: rgb(242 223 164 / .6); }
 /* two equal buttons, side by side */
 .sf-btns { display: grid; grid-template-columns: 1fr 1fr; gap: calc(10 * var(--u)); margin-top: calc(26 * var(--u)); }
@@ -954,8 +953,8 @@ button { padding: 0; border: 0; background: none; cursor: pointer; -webkit-tap-h
 .sf-facts dt { font-size: calc(9.5 * var(--u)); font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: rgb(228 194 58 / .75); }
 .sf-facts dd { margin: 0; font-family: "Robecha Daniera", Georgia, serif; font-size: calc(14.5 * var(--u)); line-height: 1.25; white-space: nowrap; -webkit-text-stroke: .012em currentColor; color: #f6e7c1; }
 /* round gold-line social icons */
-.sf-social { display: flex; justify-content: center; align-items: center; gap: calc(16 * var(--u)); margin-top: calc(22 * var(--u)); }
-.sf-social a { display: grid; place-items: center; width: calc(40 * var(--u)); height: calc(40 * var(--u)); transition: transform .2s ease; }
+.sf-social { display: flex; justify-content: center; align-items: center; gap: calc(14 * var(--u)); margin-top: calc(22 * var(--u)); }
+.sf-social a { display: grid; place-items: center; width: calc(31 * var(--u)); height: calc(31 * var(--u)); transition: transform .2s ease; }
 .sf-social a:active { transform: scale(.92); }
 .sf-social img { width: 100%; height: 100%; }
 .sf-social .sf-wa-logo img { width: 112%; height: 112%; max-width: none; }
