@@ -157,10 +157,10 @@
   const say = (t) => { msg.textContent = t; msg.hidden = !t; };
   let busy = false;
 
-  const show = (p, scroll) => {
+  // the page never moves by itself: the nearest showroom simply comes to the top of the list
+  const show = (p) => {
     const first = N.sort(list, p);
     say(first.querySelector('h2').textContent + ' is your nearest showroom.');
-    if (scroll) btn.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
 
   const locate = async (asked) => {
@@ -171,7 +171,7 @@
     label.textContent = 'Finding your showroom\u2026';
     say('');
     try {
-      show(await N.find(), asked);
+      show(await N.find());
     } catch (e) {
       if (e && e.code === 1) say(asked ? 'Your location is switched off. No problem, all our showrooms are listed just below.' : '');
       else say('We could not find your location just now. Tap again, or pick a showroom from the list below.');
@@ -188,12 +188,13 @@
   // Arriving any other way: only if we already know, or location was allowed earlier.
   N.whenShown(async (o) => {
     const known = N.remembered();
-    if (known) { show(known, false); return; }
+    if (known) { show(known); return; }
     if (o.near) { locate(true); return; }
     if (!o.id && !N.refused() && await N.allowed()) locate(false);
   });
 })();
 </script>
+<script src="tap.js"></script>
 <script src="nav.js"></script>
 </body>
 </html>
