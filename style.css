@@ -35,7 +35,7 @@ button { padding: 0; border: 0; background: none; cursor: pointer; -webkit-tap-h
   position: relative;
   isolation: isolate;
   width: calc(440 * var(--u));
-  height: calc(1142 * var(--u));
+  height: calc(1106 * var(--u));
   margin: 0 auto;
   background: var(--plum);
   color: var(--gold);
@@ -212,7 +212,7 @@ button { padding: 0; border: 0; background: none; cursor: pointer; -webkit-tap-h
   position: absolute;
   left: 0;
   --s: 1.06; /* badges and their names, a little larger than the Figma frame; four still fit across */
-  top: calc(746 * var(--u));
+  top: calc(710 * var(--u));
   width: 100%;
   height: calc(136 * var(--u));
   overflow: hidden;
@@ -248,42 +248,39 @@ button { padding: 0; border: 0; background: none; cursor: pointer; -webkit-tap-h
   pointer-events: none;
 }
 .rule { left: calc(40 * var(--u)); }
-/* opening hours: a small badge between the stores title and the showrooms */
+/* opening hours: top left of the card, facing the share button */
 .open-badge {
   position: absolute;
-  left: 0;
-  top: calc(702 * var(--u));
-  width: calc(440 * var(--u));
+  z-index: 3;
+  left: calc(27 * var(--u));
+  top: calc(52 * var(--u));
   display: flex;
+  flex-direction: column;
   justify-content: center;
-}
-.open-badge span {
-  display: inline-flex;
-  align-items: center;
-  gap: calc(7 * var(--u));
-  height: calc(28 * var(--u));
-  padding: 0 calc(14 * var(--u)) 0 calc(10 * var(--u));
-  border: 1px solid rgb(228 194 58 / .42);
+  gap: calc(3 * var(--u));
+  height: calc(42 * var(--u));
+  padding: 0 calc(14 * var(--u));
+  border: 1px solid rgb(228 194 58 / .5);
   border-radius: 999px;
-  background: rgb(255 255 255 / .04);
-  font-size: calc(12.5 * var(--u));
+  background: rgb(54 5 33 / .55);
+  font-size: calc(9.5 * var(--u));
   font-weight: 500;
-  letter-spacing: .02em;
+  letter-spacing: .09em;
   line-height: 1;
+  text-align: center;
+  text-transform: uppercase;
   white-space: nowrap;
-  color: #f2dfa4;
+  color: #e9cf8c;
 }
-.open-badge svg { flex: none; width: calc(15 * var(--u)); height: calc(15 * var(--u)); }
-.open-badge i { width: calc(3 * var(--u)); height: calc(3 * var(--u)); border-radius: 50%; background: currentColor; opacity: .7; }
-.open-badge b { font-weight: 600; color: #faeee4; }
-.rule-top { top: calc(742 * var(--u)); }
-.rule-bottom { top: calc(892 * var(--u)); }
+.open-badge b { font-size: calc(11.5 * var(--u)); font-weight: 600; letter-spacing: .01em; text-transform: none; color: #faeee4; }
+.rule-top { top: calc(706 * var(--u)); }
+.rule-bottom { top: calc(856 * var(--u)); }
 
 /* ---------- Category cards ---------- */
 .cards {
   position: absolute;
   left: 0;
-  top: calc(914 * var(--u));
+  top: calc(878 * var(--u));
   width: 100%;
   overflow-x: auto; /* plain scrolling until the script takes over */
   scrollbar-width: none;
@@ -328,7 +325,7 @@ button { padding: 0; border: 0; background: none; cursor: pointer; -webkit-tap-h
 .footer {
   position: absolute;
   left: calc(37 * var(--u));
-  top: calc(1037 * var(--u));
+  top: calc(1001 * var(--u));
   width: calc(388 * var(--u));
   height: calc(89 * var(--u));
   font-size: calc(15.5 * var(--u));
@@ -1088,7 +1085,7 @@ html.ready .btn-near { animation-delay: .32s; }
 html.ready .btn-shop { animation-delay: .36s; }
 html.ready .btn-visit { animation-delay: .4s; }
 html.ready .btn-ig { animation-delay: .44s; }
-html.ready .stores-title, html.ready .open-badge, html.ready .rule-top { animation: fade .4s ease .44s both; }
+html.ready .stores-title, html.ready .rule-top { animation: fade .4s ease .44s both; }
 html.ready .stores { animation: rise .45s cubic-bezier(.2,.7,.2,1) .48s both; }
 html.ready .rule-bottom { animation: fade .4s ease .52s both; }
 html.ready .cards { animation: rise .45s cubic-bezier(.2,.7,.2,1) .55s both; }
@@ -1165,7 +1162,7 @@ html.settle .reveal, html.settle .reveal img, html.settle .reveal::after { trans
 .share::after { content: ""; position: absolute; inset: calc(-6 * var(--u)); }
 .share svg { width: calc(20 * var(--u)); height: calc(20 * var(--u)); }
 .share:active { transform: scale(.94); background: rgb(228 194 58 / .16); }
-html.ready .share { animation: fade .4s ease .3s both; }
+html.ready .share, html.ready .open-badge { animation: fade .4s ease .3s both; }
 .toast {
   position: fixed;
   left: 50%;
