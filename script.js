@@ -276,7 +276,7 @@ const toast = (text) => {
 if (shareBtn) {
   shareBtn.addEventListener('click', async () => {
     const url = location.origin + location.pathname.replace(/index\.html$/, '');
-    const data = { title: 'Talla Jewellers', text: 'Talla Jewellers. Fine jewellery and diamonds since 1960.', url };
+    const data = { title: 'Talla Jewellers | Smart OneLink', text: 'Talla Jewellers. Fine jewellery & diamonds since 1960. Shop online, find your nearest showroom, call us, follow us and review us, all in one link.', url };
     if (navigator.share) {
       try { await navigator.share(data); } catch (e) { /* the visitor closed the sheet */ }
       return;
