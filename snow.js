@@ -9,13 +9,13 @@
   const box = document.createElement('div');
   box.className = 'snow';
   box.setAttribute('aria-hidden', 'true');
-  const count = innerWidth < 500 ? 24 : 38;
+  const count = innerWidth < 500 ? 14 : 22; // only a few: it should be noticed, not watched
   const rnd = (a, b) => a + Math.random() * (b - a);
   for (let i = 0; i < count; i++) {
     const f = document.createElement('i');
     // most flakes are small and far away; a few are close: larger, softer, faster
     const depth = Math.random();
-    const near = depth > 0.88;
+    const near = depth > 0.92;
     const size = near ? rnd(7, 10) : depth > 0.55 ? rnd(3.5, 5.5) : rnd(2, 3.5);
     const time = near ? rnd(8, 11) : rnd(13, 24) - size;
     f.className = near ? 'near' : '';

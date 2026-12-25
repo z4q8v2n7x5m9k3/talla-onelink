@@ -35,7 +35,7 @@ button { padding: 0; border: 0; background: none; cursor: pointer; -webkit-tap-h
   position: relative;
   isolation: isolate;
   width: calc(440 * var(--u));
-  height: calc(1065 * var(--u));
+  height: calc(1071 * var(--u));
   margin: 0 auto;
   background: var(--plum);
   color: var(--gold);
@@ -155,10 +155,10 @@ button { padding: 0; border: 0; background: none; cursor: pointer; -webkit-tap-h
 /* centred under the banner (32 to 408), two columns with an 8px gap */
 .btn-call, .btn-shop { left: calc(32 * var(--u)); }
 .btn-near, .btn-visit { left: calc(224 * var(--u)); }
-.btn-call, .btn-near { top: calc(441 * var(--u)); }
-.btn-shop, .btn-visit { top: calc(501 * var(--u)); }
+.btn-call, .btn-near { top: calc(445 * var(--u)); }
+.btn-shop, .btn-visit { top: calc(505 * var(--u)); }
 /* Instagram: one full-width row under the four, so following is on the first screen */
-.btn-ig { left: calc(32 * var(--u)); top: calc(561 * var(--u)); width: calc(376 * var(--u)); }
+.btn-ig { left: calc(32 * var(--u)); top: calc(565 * var(--u)); width: calc(376 * var(--u)); }
 
 /* 1px gradient border drawn inside the rounded shape */
 .btn::before, .card::before {
@@ -200,7 +200,7 @@ button { padding: 0; border: 0; background: none; cursor: pointer; -webkit-tap-h
   left: 0;
   width: calc(440 * var(--u));
   text-align: center;
-  top: calc(635 * var(--u));
+  top: calc(641 * var(--u));
   font-size: calc(16 * var(--u));
   font-weight: 500;
   letter-spacing: .02em;
@@ -212,7 +212,7 @@ button { padding: 0; border: 0; background: none; cursor: pointer; -webkit-tap-h
   position: absolute;
   left: 0;
   --s: 1.06; /* badges and their names, a little larger than the Figma frame; four still fit across */
-  top: calc(669 * var(--u));
+  top: calc(675 * var(--u));
   width: 100%;
   height: calc(136 * var(--u));
   overflow: hidden;
@@ -248,14 +248,14 @@ button { padding: 0; border: 0; background: none; cursor: pointer; -webkit-tap-h
   pointer-events: none;
 }
 .rule { left: calc(40 * var(--u)); }
-.rule-top { top: calc(665 * var(--u)); }
-.rule-bottom { top: calc(815 * var(--u)); }
+.rule-top { top: calc(671 * var(--u)); }
+.rule-bottom { top: calc(821 * var(--u)); }
 
 /* ---------- Category cards ---------- */
 .cards {
   position: absolute;
   left: 0;
-  top: calc(837 * var(--u));
+  top: calc(843 * var(--u));
   width: 100%;
   overflow-x: auto; /* plain scrolling until the script takes over */
   scrollbar-width: none;
@@ -300,7 +300,7 @@ button { padding: 0; border: 0; background: none; cursor: pointer; -webkit-tap-h
 .footer {
   position: absolute;
   left: calc(37 * var(--u));
-  top: calc(960 * var(--u));
+  top: calc(966 * var(--u));
   width: calc(388 * var(--u));
   height: calc(89 * var(--u));
   font-size: calc(15.5 * var(--u));
@@ -1202,23 +1202,39 @@ html.view-rest body > :not(.view) { visibility: hidden; }
 .snow i.near::before { filter: blur(1.2px); }
 @keyframes snow-fall { to { transform: translate3d(var(--dx), 106vh, 0); } }
 @keyframes snow-sway { from { transform: translate3d(calc(var(--sway) * -1), 0, 0); } to { transform: translate3d(var(--sway), 0, 0); } }
+html.snowy { --drift: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 16' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='s' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23ffffff'/%3E%3Cstop offset='.55' stop-color='%23f6f8fc'/%3E%3Cstop offset='1' stop-color='%23d3dcea'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath fill='url(%23s)' d='M2 11C4 9.5 7 8.6 11 8.2 14 6 20 5 26 5.6 30 3.4 38 2.6 45 3.6 50 2 58 1.8 64 3.2 70 2.4 77 3 82 4.6 88 3.6 96 3.4 102 4.8 108 3.2 117 3 123 4.6 129 4 136 5 140 6.6 146 6.6 152 8 155 9.4 156.6 10 157.6 10.6 158 11 156 12.4 152 12.2 149 11.8 146 13.4 141 13.6 138 12 133 12.6 127 12.4 122 11.8 118 13.8 111 14 107 12.2 100 12.8 92 12.6 86 11.9 82 13.2 76 13.4 72 12 64 12.6 55 12.5 48 11.9 44 13.6 38 13.8 34 12.1 27 12.6 19 12.4 13 11.8 9 12.6 5 12.4 2 11Z'/%3E%3Cpath fill='%23ffffff' opacity='.9' d='M14 8.4C17 6.6 22 6 27 6.4 31 4.4 38 3.6 45 4.5 50 3 58 2.8 64 4.1 70 3.4 77 3.9 82 5.4 88 4.5 96 4.3 102 5.6 108 4.2 117 4 123 5.4 128 5 134 5.8 138 7 120 6.2 100 6.6 82 6.6 60 6.4 36 6.8 14 8.4Z'/%3E%3C/svg%3E"); }
 /* snow lying along part of each button's top edge: a thin, uneven drift, placed differently on each */
 html.snowy .btn::after {
   content: "";
   position: absolute;
   z-index: 2;
-  --w: var(--cap-w, calc(104 * var(--u)));
-  --h: calc(var(--w) * 19 / 160);
+  --w: var(--cap-w, calc(60 * var(--u)));
+  --h: calc(var(--w) * 17 / 160);
   left: var(--cap-x, calc(16 * var(--u)));
   top: calc(var(--h) * -11 / 16 + .7 * var(--u)); /* the drift's underside rests on the button's edge */
   width: var(--w);
   height: var(--h);
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 16' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='s' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23ffffff'/%3E%3Cstop offset='.55' stop-color='%23f6f8fc'/%3E%3Cstop offset='1' stop-color='%23d3dcea'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath fill='url(%23s)' d='M2 11C4 9.5 7 8.6 11 8.2 14 6 20 5 26 5.6 30 3.4 38 2.6 45 3.6 50 2 58 1.8 64 3.2 70 2.4 77 3 82 4.6 88 3.6 96 3.4 102 4.8 108 3.2 117 3 123 4.6 129 4 136 5 140 6.6 146 6.6 152 8 155 9.4 156.6 10 157.6 10.6 158 11 156 12.4 152 12.2 149 11.8 146 13.4 141 13.6 138 12 133 12.6 127 12.4 122 11.8 118 13.8 111 14 107 12.2 100 12.8 92 12.6 86 11.9 82 13.2 76 13.4 72 12 64 12.6 55 12.5 48 11.9 44 13.6 38 13.8 34 12.1 27 12.6 19 12.4 13 11.8 9 12.6 5 12.4 2 11Z'/%3E%3Cpath fill='%23ffffff' opacity='.9' d='M14 8.4C17 6.6 22 6 27 6.4 31 4.4 38 3.6 45 4.5 50 3 58 2.8 64 4.1 70 3.4 77 3.9 82 5.4 88 4.5 96 4.3 102 5.6 108 4.2 117 4 123 5.4 128 5 134 5.8 138 7 120 6.2 100 6.6 82 6.6 60 6.4 36 6.8 14 8.4Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  background: var(--drift) center / 100% 100% no-repeat;
   transform: scaleX(var(--cap-flip, 1));
   filter: drop-shadow(0 calc(1.2 * var(--u)) calc(1.2 * var(--u)) rgb(24 0 12 / .38));
   pointer-events: none;
 }
-html.snowy .btn-near { --cap-x: calc(76 * var(--u)); --cap-w: calc(92 * var(--u)); --cap-flip: -1; }
-html.snowy .btn-shop { --cap-x: calc(84 * var(--u)); --cap-w: calc(86 * var(--u)); }
-html.snowy .btn-visit { --cap-x: calc(14 * var(--u)); --cap-w: calc(110 * var(--u)); --cap-flip: -1; }
-html.snowy .btn-ig { --cap-x: calc(206 * var(--u)); --cap-w: calc(132 * var(--u)); }
+html.snowy .btn-call { --cap-x: calc(22 * var(--u)); }
+html.snowy .btn-near { --cap-x: calc(112 * var(--u)); --cap-w: calc(52 * var(--u)); --cap-flip: -1; }
+html.snowy .btn-shop { --cap-x: calc(104 * var(--u)); --cap-w: calc(48 * var(--u)); }
+html.snowy .btn-visit { --cap-x: calc(18 * var(--u)); --cap-w: calc(56 * var(--u)); --cap-flip: -1; }
+html.snowy .btn-ig { --cap-x: calc(268 * var(--u)); --cap-w: calc(66 * var(--u)); }
+/* the same snow, smaller still, on the gold lines above and below the showrooms */
+html.snowy .rule::after {
+  content: "";
+  position: absolute;
+  --w: calc(44 * var(--u));
+  --h: calc(var(--w) * 16 / 160);
+  left: calc(96 * var(--u));
+  top: calc(var(--h) * -11 / 16 + .5 * var(--u));
+  width: var(--w);
+  height: var(--h);
+  background: var(--drift) center / 100% 100% no-repeat;
+  opacity: .92;
+}
+html.snowy .rule-bottom::after { left: calc(214 * var(--u)); --w: calc(38 * var(--u)); transform: scaleX(-1); }
