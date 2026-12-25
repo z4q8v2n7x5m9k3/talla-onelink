@@ -34,7 +34,47 @@ a.tap, button.tap { opacity: .7 !important; transition: opacity .04s linear !imp
   ['pointerup', 'pointercancel', 'pointerleave', 'scroll'].forEach((t) => addEventListener(t, release, { passive: true, capture: true }));
   document.addEventListener('touchstart', () => {}, { passive: true });
 
-  // 2. leaving for another site: say so until it arrives
+  // 2. no tap is lost. Phones sometimes deliver the touch but not the click that should follow it
+  //    (inside a framed page, or after a small wobble). If the click has not come shortly after a
+  //    clean tap, it is sent for them. A click that does arrive is left alone.
+  let down = null;
+  let wait = 0;
+  let sent = { el: null, at: 0 };
+  let lastScroll = 0;
+  addEventListener('scroll', () => { lastScroll = performance.now(); }, { passive: true, capture: true });
+  addEventListener('pointerdown', (e) => {
+    down = null;
+    if (!e.isPrimary || e.pointerType === 'mouse') return;
+    if (performance.now() - lastScroll < 160) return; // this touch is stopping a scroll, it is not a tap
+    const el = e.target.closest && e.target.closest('a[href], button');
+    if (!el || el.classList.contains('slide')) return;
+    down = { el, id: e.pointerId, x: e.clientX, y: e.clientY, at: performance.now() };
+  }, { passive: true, capture: true });
+  addEventListener('pointercancel', () => { down = null; }, { passive: true, capture: true });
+  addEventListener('pointerup', (e) => {
+    const d = down;
+    down = null;
+    if (!d || e.pointerId !== d.id || d.el.disabled) return;
+    if (Math.hypot(e.clientX - d.x, e.clientY - d.y) > 10 || performance.now() - d.at > 700) return;
+    clearTimeout(wait);
+    wait = setTimeout(() => {
+      if (!d.el.isConnected) return;
+      sent = { el: d.el, at: performance.now() };
+      d.el.click();
+    }, 300);
+  }, { passive: true, capture: true });
+  addEventListener('click', (e) => {
+    if (!e.isTrusted) return;
+    if (sent.el && performance.now() - sent.at < 900 && sent.el.contains(e.target)) {
+      // the real click came after all, late: the tap has already been acted on
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      return;
+    }
+    clearTimeout(wait);
+  }, true);
+
+  // 3. leaving for another site: say so until it arrives
   let bar = null;
   let chip = null;
   let timer = 0;

@@ -1171,14 +1171,15 @@ html.ready .share { animation: fade .4s ease .3s both; }
   background: #2e011b;
   visibility: hidden;
   opacity: 0;
-  transform: translate3d(0, 12px, 0);
-  transition: opacity .18s ease, transform .26s cubic-bezier(.2, .8, .2, 1), visibility 0s linear .26s;
+  /* it only fades. It is never moved: on iPhones a moved frame keeps answering taps at its old place,
+     so links inside needed a second tap */
+  transition: opacity .18s ease, visibility 0s linear .18s;
 }
-.view.is-open { visibility: visible; opacity: 1; transform: none; transition-delay: 0s; }
+.view.is-open { visibility: visible; opacity: 1; transition-delay: 0s; }
 .view.no-anim { transition: none; }
 /* the card is fully covered: stop drawing it until the page closes */
 html.view-rest body > :not(.view) { visibility: hidden; }
-@media (prefers-reduced-motion: reduce) { .view { transform: none; transition-duration: .01s; } }
+@media (prefers-reduced-motion: reduce) { .view { transition-duration: .01s; } }
 
 /* ---------- Christmas and New Year (snow.js adds html.snowy until 2 January 2027) ---------- */
 .snow { position: fixed; inset: 0; z-index: 70; overflow: hidden; pointer-events: none; contain: strict; }

@@ -25,7 +25,7 @@ window.TallaViews = (() => {
     root.classList.add('view-open');
     // once the page covers the card, stop drawing the card behind it
     clearTimeout(rest);
-    rest = setTimeout(() => root.classList.add('view-rest'), animate ? 300 : 0);
+    rest = setTimeout(() => root.classList.add('view-rest'), animate ? 220 : 0);
     try { f.focus({ preventScroll: true }); } catch (e) { /* older browsers */ }
   };
 

@@ -201,7 +201,7 @@ cards.addEventListener('pointerdown', (e) => {
 });
 window.addEventListener('pointermove', (e) => {
   if (!drag || e.pointerId !== drag.id) return;
-  if (Math.abs(e.clientX - drag.startX) > 5) dragged = true;
+  if (Math.abs(e.clientX - drag.startX) > 10) dragged = true; // a finger never lands perfectly still: a small wobble is still a tap
   if (!dragged) return;
   const moved = (drag.x - e.clientX) / unit();
   const seconds = Math.max((e.timeStamp - drag.time) / 1000, 0.008);
@@ -248,11 +248,11 @@ if (storeTrack) {
     requestAnimationFrame(step);
   };
   requestAnimationFrame(step);
-  storeRow.addEventListener('pointerdown', (e) => { grab = { id: e.pointerId, x: e.clientX }; moved = false; });
+  storeRow.addEventListener('pointerdown', (e) => { grab = { id: e.pointerId, x: e.clientX, from: e.clientX }; moved = false; });
   window.addEventListener('pointermove', (e) => {
     if (!grab || e.pointerId !== grab.id) return;
     const dx = (grab.x - e.clientX) / unit();
-    if (Math.abs(dx) > 1) moved = true;
+    if (Math.abs(e.clientX - grab.from) > 10) moved = true; // a small wobble is still a tap
     x = Math.min(max(), Math.max(0, x + dx));
     grab.x = e.clientX;
   });
