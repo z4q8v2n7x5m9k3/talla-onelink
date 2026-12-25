@@ -11,6 +11,7 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
+a, button { touch-action: manipulation; }
 html { overflow-x: hidden; touch-action: pan-x pan-y; background: #2e011b; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 body {
   margin: 0;
@@ -418,19 +419,19 @@ button { padding: 0; border: 0; background: none; cursor: pointer; -webkit-tap-h
 .welcome {
   position: relative;
   overflow: hidden;
-  padding: calc(30 * var(--u)) calc(28 * var(--u)) calc(32 * var(--u));
+  padding: calc(30 * var(--u)) calc(28 * var(--u)) calc(30 * var(--u));
   border-radius: calc(24 * var(--u));
-  background: linear-gradient(160deg, #6c1448 0%, #55092f 55%, #45062a 100%);
-  box-shadow: 0 calc(16 * var(--u)) calc(32 * var(--u)) rgb(0 0 0 / .28);
+  background: linear-gradient(180deg, #5b0d3a 0%, #4d082f 100%);
+  box-shadow: 0 calc(10 * var(--u)) calc(24 * var(--u)) rgb(0 0 0 / .2);
 }
 .welcome-mark {
   position: absolute;
   top: 30%; /* sits high on the card's right edge, half of it cut off */
-  right: calc(-112 * var(--u));
-  width: calc(224 * var(--u));
-  height: calc(224 * var(--u));
+  right: calc(-96 * var(--u));
+  width: calc(192 * var(--u));
+  height: calc(192 * var(--u));
   transform: translateY(-50%);
-  opacity: .16;
+  opacity: .11;
   pointer-events: none;
 }
 .welcome-mark img { position: absolute; inset: 0; width: 100%; height: 100%; }
@@ -442,7 +443,7 @@ button { padding: 0; border: 0; background: none; cursor: pointer; -webkit-tap-h
 .welcome-title {
   text-align: left;
   font-family: "Robecha Daniera", Georgia, serif;
-  font-size: calc(34 * var(--u));
+  font-size: calc(32 * var(--u));
   font-weight: 400;
   line-height: 1.05;
   letter-spacing: .005em;
@@ -457,7 +458,7 @@ button { padding: 0; border: 0; background: none; cursor: pointer; -webkit-tap-h
   margin: calc(16 * var(--u)) auto calc(18 * var(--u));
   background: linear-gradient(90deg, rgb(76 3 44 / 0), var(--gold-bright), rgb(76 3 44 / 0));
 }
-.welcome-text { position: relative; margin-top: calc(14 * var(--u)); text-align: left; font-size: calc(15 * var(--u)); line-height: 1.7; color: rgb(250 238 228 / .84); }
+.welcome-text { position: relative; margin-top: calc(14 * var(--u)); text-align: left; font-size: calc(14.5 * var(--u)); line-height: 1.75; color: rgb(250 238 228 / .8); }
 
 .edit { margin-top: calc(40 * var(--u)); }
 .section-head { margin-bottom: calc(18 * var(--u)); text-align: center; }
@@ -744,25 +745,36 @@ button { padding: 0; border: 0; background: none; cursor: pointer; -webkit-tap-h
 .pill-rose { background: linear-gradient(135deg, #f6e2a0 0%, #dcb757 50%, #b8924a 100%); color: #3a0422; box-shadow: 0 calc(12 * var(--u)) calc(24 * var(--u)) rgb(0 0 0 / .3), inset 0 1px 0 rgb(255 255 255 / .5); }
 .pill-rose .pi { background: #4a0229; color: #f2dfa4; }
 
-/* Instagram: same card as the Talla OneLink (3002) */
-/* Instagram: one button. The official glyph, one line, one arrow. */
+/* Instagram: one button, in the page's own plum and gold. The official glyph is the only colour. */
 .ig-one {
   position: relative;
   display: flex;
   align-items: center;
   gap: calc(14 * var(--u));
-  padding: calc(16 * var(--u)) calc(18 * var(--u));
-  border-radius: calc(24 * var(--u));
-  background: #f8f4ec;
-  box-shadow: 0 calc(14 * var(--u)) calc(30 * var(--u)) rgb(0 0 0 / .22);
+  padding: calc(15 * var(--u)) calc(16 * var(--u));
+  border-radius: calc(22 * var(--u));
+  background: linear-gradient(160deg, #4a0229 0%, var(--plum-dark) 100%);
+  box-shadow: 0 calc(12 * var(--u)) calc(26 * var(--u)) rgb(0 0 0 / .24);
   transition: transform .15s ease;
 }
+.ig-one::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  background: linear-gradient(150deg, rgb(228 194 58 / .85) 0%, rgb(228 194 58 / .12) 38%, rgb(228 194 58 / .12) 70%, rgb(228 194 58 / .5) 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  pointer-events: none;
+}
 .ig-one:active { transform: scale(.985); }
-.ig-logo { flex: none; width: calc(44 * var(--u)); height: calc(44 * var(--u)); }
+.ig-logo { flex: none; width: calc(40 * var(--u)); height: calc(40 * var(--u)); }
 .ig-txt { flex: 1; min-width: 0; }
-.ig-txt h2 { font-family: "Robecha Daniera", Georgia, serif; font-size: calc(21 * var(--u)); font-weight: 400; line-height: 1.2; letter-spacing: 0; -webkit-text-stroke: .012em currentColor; color: #32101f; }
-.ig-txt p { margin-top: calc(3 * var(--u)); font-size: calc(13 * var(--u)); font-weight: 500; color: #78666c; }
-.ig-arrow { flex: none; display: grid; place-items: center; width: calc(38 * var(--u)); height: calc(38 * var(--u)); border-radius: 50%; background: #5d0c3d; }
+.ig-txt h2 { font-family: "Robecha Daniera", Georgia, serif; font-size: calc(21 * var(--u)); font-weight: 400; line-height: 1.2; letter-spacing: 0; -webkit-text-stroke: .012em currentColor; color: #f2dfa4; }
+.ig-txt p { margin-top: calc(3 * var(--u)); font-size: calc(13 * var(--u)); font-weight: 500; color: rgb(250 238 228 / .62); }
+.ig-arrow { flex: none; display: grid; place-items: center; width: calc(36 * var(--u)); height: calc(36 * var(--u)); border: 1px solid rgb(228 194 58 / .55); border-radius: 50%; }
 .ig-arrow::before { content: ""; width: calc(8 * var(--u)); height: calc(8 * var(--u)); margin-left: calc(-3 * var(--u)); border-top: 1.6px solid #f2dfa4; border-right: 1.6px solid #f2dfa4; transform: rotate(45deg); }
 
 /* Get in Touch: same layout as the Talla OneLink (3002) */
