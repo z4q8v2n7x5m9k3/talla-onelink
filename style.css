@@ -35,7 +35,7 @@ button { padding: 0; border: 0; background: none; cursor: pointer; -webkit-tap-h
   position: relative;
   isolation: isolate;
   width: calc(440 * var(--u));
-  height: calc(1106 * var(--u));
+  height: calc(1142 * var(--u));
   margin: 0 auto;
   background: var(--plum);
   color: var(--gold);
@@ -212,7 +212,7 @@ button { padding: 0; border: 0; background: none; cursor: pointer; -webkit-tap-h
   position: absolute;
   left: 0;
   --s: 1.06; /* badges and their names, a little larger than the Figma frame; four still fit across */
-  top: calc(710 * var(--u));
+  top: calc(746 * var(--u));
   width: 100%;
   height: calc(136 * var(--u));
   overflow: hidden;
@@ -248,14 +248,42 @@ button { padding: 0; border: 0; background: none; cursor: pointer; -webkit-tap-h
   pointer-events: none;
 }
 .rule { left: calc(40 * var(--u)); }
-.rule-top { top: calc(706 * var(--u)); }
-.rule-bottom { top: calc(856 * var(--u)); }
+/* opening hours: a small badge between the stores title and the showrooms */
+.open-badge {
+  position: absolute;
+  left: 0;
+  top: calc(702 * var(--u));
+  width: calc(440 * var(--u));
+  display: flex;
+  justify-content: center;
+}
+.open-badge span {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(7 * var(--u));
+  height: calc(28 * var(--u));
+  padding: 0 calc(14 * var(--u)) 0 calc(10 * var(--u));
+  border: 1px solid rgb(228 194 58 / .42);
+  border-radius: 999px;
+  background: rgb(255 255 255 / .04);
+  font-size: calc(12.5 * var(--u));
+  font-weight: 500;
+  letter-spacing: .02em;
+  line-height: 1;
+  white-space: nowrap;
+  color: #f2dfa4;
+}
+.open-badge svg { flex: none; width: calc(15 * var(--u)); height: calc(15 * var(--u)); }
+.open-badge i { width: calc(3 * var(--u)); height: calc(3 * var(--u)); border-radius: 50%; background: currentColor; opacity: .7; }
+.open-badge b { font-weight: 600; color: #faeee4; }
+.rule-top { top: calc(742 * var(--u)); }
+.rule-bottom { top: calc(892 * var(--u)); }
 
 /* ---------- Category cards ---------- */
 .cards {
   position: absolute;
   left: 0;
-  top: calc(878 * var(--u));
+  top: calc(914 * var(--u));
   width: 100%;
   overflow-x: auto; /* plain scrolling until the script takes over */
   scrollbar-width: none;
@@ -300,7 +328,7 @@ button { padding: 0; border: 0; background: none; cursor: pointer; -webkit-tap-h
 .footer {
   position: absolute;
   left: calc(37 * var(--u));
-  top: calc(1001 * var(--u));
+  top: calc(1037 * var(--u));
   width: calc(388 * var(--u));
   height: calc(89 * var(--u));
   font-size: calc(15.5 * var(--u));
@@ -1060,7 +1088,7 @@ html.ready .btn-near { animation-delay: .32s; }
 html.ready .btn-shop { animation-delay: .36s; }
 html.ready .btn-visit { animation-delay: .4s; }
 html.ready .btn-ig { animation-delay: .44s; }
-html.ready .stores-title, html.ready .rule-top { animation: fade .4s ease .44s both; }
+html.ready .stores-title, html.ready .open-badge, html.ready .rule-top { animation: fade .4s ease .44s both; }
 html.ready .stores { animation: rise .45s cubic-bezier(.2,.7,.2,1) .48s both; }
 html.ready .rule-bottom { animation: fade .4s ease .52s both; }
 html.ready .cards { animation: rise .45s cubic-bezier(.2,.7,.2,1) .55s both; }

@@ -45,7 +45,6 @@
   <div class="wrap">
     <button class="cta rise" type="button" data-near><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="10" r="2.3" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>Find the nearest showroom</span></button>
     <p class="note" data-msg hidden aria-live="polite"></p>
-    <a class="ghost maps-alt" data-maps hidden href="https://www.google.com/maps/search/?api=1&amp;query=Talla%20Jewellers"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 21 3l-8 18-2-8z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Open Talla in Google Maps</a>
     <section class="list" aria-label="All showrooms" data-list>
     <article class="store panel hair rise" id="gandhi-nagar" data-lat="32.7045777" data-lng="74.8617097" style="--i:0">
       <div class="store-row">
@@ -147,36 +146,35 @@
 <script src="near.js"></script>
 <script>
 // Nearest showroom: ask the phone where it is, then put the closest showroom first.
-// If location is off or cannot be found, say so plainly and offer Google Maps instead.
+// If location is off or cannot be found, say so gently: every showroom is listed right below anyway.
 (() => {
   const N = window.TallaNear;
   const btn = document.querySelector('[data-near]');
   const label = btn.querySelector('span');
   const msg = document.querySelector('[data-msg]');
-  const maps = document.querySelector('[data-maps]');
   const list = document.querySelector('[data-list]');
   const IDLE = 'Find the nearest showroom';
-  const say = (t, offerMaps) => { msg.textContent = t; msg.hidden = !t; maps.hidden = !offerMaps; };
+  const say = (t) => { msg.textContent = t; msg.hidden = !t; };
   let busy = false;
 
   const show = (p, scroll) => {
     const first = N.sort(list, p);
-    say(first.querySelector('h2').textContent + ' is your nearest showroom.', false);
+    say(first.querySelector('h2').textContent + ' is your nearest showroom.');
     if (scroll) btn.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
 
   const locate = async (asked) => {
     if (busy) return;
-    if (!N.supported()) { say('This browser cannot share your location. Open Google Maps to see the showroom closest to you.', true); return; }
+    if (!N.supported()) { say('This browser cannot share your location. All our showrooms are listed just below.'); return; }
     busy = true;
     btn.setAttribute('aria-busy', 'true');
     label.textContent = 'Finding your showroom\u2026';
-    say('', false);
+    say('');
     try {
       show(await N.find(), asked);
     } catch (e) {
-      if (e && e.code === 1) say(asked ? 'Location is switched off for this browser. Turn it on in your phone settings and tap again, or open Google Maps below.' : '', asked);
-      else say('We could not find your location just now. Tap again, or open Google Maps below.', true);
+      if (e && e.code === 1) say(asked ? 'Your location is switched off. No problem, all our showrooms are listed just below.' : '');
+      else say('We could not find your location just now. Tap again, or pick a showroom from the list below.');
     } finally {
       busy = false;
       btn.removeAttribute('aria-busy');
