@@ -9,6 +9,8 @@
   --ease: cubic-bezier(.22, 1, .36, 1);
 }
 *, *::before, *::after { box-sizing: border-box; }
+/* shown inside the card: scrolling past the end must not move the card behind */
+html.framed { overscroll-behavior: contain; }
 html { overflow-x: hidden; background: #2e011b; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 body {
   margin: 0;
@@ -52,18 +54,25 @@ h1, h2, p { margin: 0; }
   z-index: 3;
   left: 16px;
   top: max(16px, env(safe-area-inset-top));
-  display: grid;
-  place-items: center;
-  width: 46px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   height: 46px;
-  border: 1px solid rgb(228 194 58 / .45);
-  border-radius: 50%;
+  padding: 0 20px 0 15px;
+  border: 1px solid rgb(228 194 58 / .5);
+  border-radius: 999px;
   background: rgb(30 2 16 / .55);
   -webkit-backdrop-filter: blur(8px);
   backdrop-filter: blur(8px);
+  font-size: 14.5px;
+  font-weight: 600;
+  letter-spacing: .02em;
   color: #f2dfa4;
+  transition: transform .15s ease;
 }
-.back svg { width: 18px; height: 18px; }
+.back::after { content: ""; position: absolute; inset: -8px; } /* a little more room for the thumb */
+.back:active { transform: scale(.96); }
+.back svg { flex: none; width: 18px; height: 18px; }
 .ph-logo { position: absolute; z-index: 3; right: 18px; top: max(20px, calc(env(safe-area-inset-top) + 4px)); width: 74px; opacity: .95; }
 .ph-txt { position: absolute; z-index: 3; left: 22px; right: 22px; bottom: 44px; animation: up .4s var(--ease) both; }
 .eyebrow { font-size: 11px; font-weight: 600; letter-spacing: .3em; text-transform: uppercase; color: var(--gold-bright); }
@@ -124,7 +133,7 @@ h1, h2, p { margin: 0; }
 .store-acts a:active { background: rgb(228 194 58 / .1); }
 .store-acts a + a { border-left: 1px solid rgb(228 194 58 / .2); }
 .store-acts svg { flex: none; width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
-.store.is-near, .store:target { box-shadow: 0 0 0 1px rgb(228 194 58 / .7), 0 14px 30px rgb(0 0 0 / .3); }
+.store.is-near, .store:target, .store.is-target { box-shadow: 0 0 0 1px rgb(228 194 58 / .7), 0 14px 30px rgb(0 0 0 / .3); }
 
 /* ---------- booking form ---------- */
 .form { padding: 20px 18px 22px; }

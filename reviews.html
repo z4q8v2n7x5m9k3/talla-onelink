@@ -5,6 +5,25 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#570132">
 <title>Customer Reviews | Talla Jewellers</title>
+<meta name="description" content="Talla Jewellers is rated 4.9 on Google, with 17,444 reviews across six showrooms in Jammu. Read the reviews or write your own.">
+<link rel="canonical" href="https://talla.onelink.cards/reviews.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OneLink">
+<meta property="og:title" content="Talla Jewellers Reviews">
+<meta property="og:description" content="Talla Jewellers is rated 4.9 on Google, with 17,444 reviews across six showrooms in Jammu. Read the reviews or write your own. Made with OneLink.">
+<meta property="og:url" content="https://talla.onelink.cards/reviews.html">
+<meta property="og:image" content="https://talla.onelink.cards/assets/share.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="1200">
+<meta property="og:image:alt" content="Talla Jewellers logo">
+<meta property="og:locale" content="en_IN">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Talla Jewellers Reviews">
+<meta name="twitter:description" content="Talla Jewellers is rated 4.9 on Google, with 17,444 reviews across six showrooms in Jammu. Read the reviews or write your own. Made with OneLink.">
+<meta name="twitter:image" content="https://talla.onelink.cards/assets/share.jpg">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="icon" href="assets/logo.webp" type="image/webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300..800&display=swap" rel="stylesheet">
@@ -16,7 +35,7 @@
 <main class="page">
   <header class="ph">
     <img class="ph-bg" src="assets/pages/showroom-wide.webp" alt="" style="object-position:30% 50%">
-    <a class="back" href="index.html" aria-label="Back to Talla Jewellers"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <a class="back" href="index.html" aria-label="Back to Talla Jewellers"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Back</span></a>
     <div class="ph-txt">
       <p class="eyebrow">Rated on Google</p>
       <h1>Customer Reviews</h1>
@@ -107,11 +126,12 @@
 (() => {
   const N = window.TallaNear;
   const list = document.querySelector('[data-list]');
-  if (!N || !list || location.hash) return;
-  N.whenShown(async () => {
+  if (!N || !list) return;
+  N.whenShown(async (o) => {
+    if (o.id) return;
     const known = N.remembered();
     if (known) { N.sort(list, known); return; }
-    if (!N.supported()) return;
+    if (!N.supported() || N.refused()) return;
     try { N.sort(list, await N.find()); } catch (e) { /* not shared: keep the list as it is */ }
   });
 })();

@@ -159,7 +159,6 @@ button { padding: 0; border: 0; background: none; cursor: pointer; -webkit-tap-h
 .btn-shop, .btn-visit { top: calc(542 * var(--u)); }
 /* Instagram: one full-width row under the four, so following is on the first screen */
 .btn-ig { left: calc(32 * var(--u)); top: calc(602 * var(--u)); width: calc(376 * var(--u)); }
-.btn-ig img { width: calc(24 * var(--u)); height: calc(24 * var(--u)); }
 
 /* 1px gradient border drawn inside the rounded shape */
 .btn::before, .card::before {
@@ -1160,3 +1159,23 @@ html.ready .share { animation: fade .4s ease .3s both; }
 }
 .toast.on { opacity: 1; transform: translate(-50%, 0); }
 .toast[hidden] { display: none; }
+
+/* ---------- Showrooms and Reviews, held ready and shown over the card (views.js) ---------- */
+.view {
+  position: fixed;
+  z-index: 80;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: #2e011b;
+  visibility: hidden;
+  opacity: 0;
+  transform: translate3d(0, 12px, 0);
+  transition: opacity .18s ease, transform .26s cubic-bezier(.2, .8, .2, 1), visibility 0s linear .26s;
+}
+.view.is-open { visibility: visible; opacity: 1; transform: none; transition-delay: 0s; }
+.view.no-anim { transition: none; }
+/* the card is fully covered: stop drawing it until the page closes */
+html.view-rest body > :not(.view) { visibility: hidden; }
+@media (prefers-reduced-motion: reduce) { .view { transform: none; transition-duration: .01s; } }

@@ -2,6 +2,7 @@
 // The position is remembered for this visit only, so the second page does not have to ask again.
 window.TallaNear = (() => {
   const KEY = 'talla-pos';
+  const NO = 'talla-pos-no';
   const km = (a, b, c, d) => {
     const r = (x) => x * Math.PI / 180;
     const h = Math.sin(r(c - a) / 2) ** 2 + Math.cos(r(a)) * Math.cos(r(c)) * Math.sin(r(d - b) / 2) ** 2;
@@ -18,17 +19,27 @@ window.TallaNear = (() => {
     } catch (e) { return null; }
   };
 
+  // the visitor said no during this visit: do not ask again unless they tap the button themselves
+  const refused = () => { try { return sessionStorage.getItem(NO) === '1'; } catch (e) { return false; } };
+  const note = (no) => { try { if (no) sessionStorage.setItem(NO, '1'); else sessionStorage.removeItem(NO); } catch (e) { /* private mode */ } };
+
   // Resolves with { lat, lng }. Rejects with the browser's error (code 1 = the visitor said no).
   const find = async () => {
     let pos;
     try {
-      // quick answer first (network / last known position), which is plenty to tell showrooms apart
-      pos = await ask({ enableHighAccuracy: false, timeout: 8000, maximumAge: 600000 });
+      try {
+        // quick answer first (network / last known position), which is plenty to tell showrooms apart
+        pos = await ask({ enableHighAccuracy: false, timeout: 8000, maximumAge: 600000 });
+      } catch (e) {
+        if (e.code === 1) throw e;
+        // no quick answer: ask the GPS and give it longer
+        pos = await ask({ enableHighAccuracy: true, timeout: 20000, maximumAge: 0 });
+      }
     } catch (e) {
-      if (e.code === 1) throw e;
-      // no quick answer: ask the GPS and give it longer
-      pos = await ask({ enableHighAccuracy: true, timeout: 20000, maximumAge: 0 });
+      if (e && e.code === 1) note(true);
+      throw e;
     }
+    note(false);
     const p = { lat: pos.coords.latitude, lng: pos.coords.longitude, t: Date.now() };
     try { sessionStorage.setItem(KEY, JSON.stringify(p)); } catch (e) { /* private mode */ }
     return p;
@@ -55,11 +66,16 @@ window.TallaNear = (() => {
     return list.firstElementChild;
   };
 
-  // run `fn` once the page is really on screen (a page loaded ahead of time must wait)
+  // Run `fn(o)` when the page comes on screen: o.near = the visitor tapped "Nearest Store", o.id = a showroom was picked.
+  // A page held ready inside the card (views.js) is told every time it is shown; a page opened on its own runs once.
   const whenShown = (fn) => {
-    if (document.prerendering) document.addEventListener('prerenderingchange', fn, { once: true });
-    else fn();
+    let framed = false;
+    try { framed = window.self !== window.top && !!window.parent.TallaViews; } catch (e) { /* another site's frame */ }
+    if (framed) { addEventListener('talla:enter', (e) => fn(e.detail || {})); return; }
+    const o = { near: new URLSearchParams(location.search).has('near'), id: location.hash.slice(1) };
+    if (document.prerendering) document.addEventListener('prerenderingchange', () => fn(o), { once: true });
+    else fn(o);
   };
 
-  return { supported, remembered, find, allowed, sort, whenShown };
+  return { supported, remembered, refused, find, allowed, sort, whenShown };
 })();
